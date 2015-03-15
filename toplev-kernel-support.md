@@ -6,7 +6,7 @@ The SHA hashes below refer to kernel git commits, which can be looked up at http
 
 Issues affecting up-to-date systems (as of 3.19):
 
-* Some L3 memory nodes are not supported on IvyBridge because their events have been disabled in the kernel since 3.9 The current workaround is to revert commit 741a698f420c34c458294a6accecfbad702a7c52 or apply 
+* On IvyBridge, some level 3 memory nodes are not supported because their events have been disabled in the kernel since 3.9. The current workaround is to revert commit 741a698f420c34c458294a6accecfbad702a7c52 or apply 
 [http://halobates.de/ivb-allow-mem-load-uops]. Eventually this should be fixed with this (complicated) patch kit: [http://lkml.iu.edu/hypermail/linux/kernel/1406.0/02808.html]. So far it did not make it into any kernel release.
 
 * On Haswell the level 3 memory nodes will not schedule correctly and may give not counted. Patch is currently pending: http://lkml.iu.edu/hypermail/linux/kernel/1503.1/01086.html
