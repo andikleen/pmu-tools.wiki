@@ -1,4 +1,4 @@
-# How to measure workloads using toplev
+# Measuring workloads with toplev
 
 A note on terminology: toplev is the tool described here. TopDown is the generic methology.
 toplev is an implementation of TopDown for Linux on Intel CPUs. The terms are used interchangedly.
@@ -82,11 +82,11 @@ The actual hierarchy can also vary by CPU type.
 In addition to hierarchical nodes TopDown also supports metrics.
 These are not expressed in percent, but in other units. Often
 they are ratios. Supported metrics include standard metrics,
-like Instructions-per-Cycle (IPC), but also many more 
-exotic measurements.
-
-Note that metrics are not collected by default in toplev,
+like [Instructions-per-Cycle](http://en.wikipedia.org/wiki/Instructions_per_cycle) (IPC), but also many more exotic measurements. metrics are not collected by default in toplev,
 but need to be explicitely enabled with the --metrics option.
+
+toplev also supports power measurements (with --power), and software metrics (with --sw),
+such as context switches or interrupts.
 
 # toplev tool overview
 
@@ -573,11 +573,10 @@ Also available with ``toplev.py --help''
 	Valid CPU names: snb jkt ivb ivt hsw hsx slm bdw simple
 
 # Common problems
-
-If you have problems downloading event files see
+For problems downloading event files see
 [running toplev when not on the internet](https://github.com/andikleen/pmu-tools/wiki/Running-ocperf-toplev-when-not-on-the-internet).
 
-If you have problems with the kernel support or toplev tells you it is disabling nodes see
+For problems with the kernel support or toplev tells you it is disabling nodes see
 [kernel support](https://github.com/andikleen/pmu-tools/wiki/toplev-kernel-support).
 
 Finally if the results are not as expected please see
@@ -585,5 +584,5 @@ Finally if the results are not as expected please see
 
 # Other implementations of TopDown
 
-[VTune](https://software.intel.com/en-us/intel-vtune-amplifier-xe) (not open-source) supports TopDown for sampling, and a range of other analysis methods on Intel CPUs. Unlike toplev it is an officially supported Intel product which also runs on other operating systems.
+[VTune Amplifier](https://software.intel.com/en-us/intel-vtune-amplifier-xe) (not open-source) supports TopDown for sampling, and a range of other analysis methods on Intel CPUs. Unlike toplev it is an officially supported Intel product which also runs on other operating systems.
 
