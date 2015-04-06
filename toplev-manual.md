@@ -18,13 +18,13 @@ This requires moving data around. The goal of TopDown is to identify the bottle 
 limits this computation. TopDown is organized in different levels, each becoming more 
 detailed. Let us look at Level 1:
 
-![Top Down Level 1](simple.svg)
+![Top Down Level 1](simple.png)
 
-These are the top level nodes, each representing a bottle neck. toplev computes
+These are the top level (Level 1) nodes, each representing a bottle neck. toplev computes
 the percent each bottleneck limits the performance of the computation
 	
 *Frontend Bound* means the part of the core that fetches instructions is the bottleneck.
-Instructions either couldn not be read fast enough, or it took to long to decode them.
+Instructions either could not not be read fast enough, or it took to long to decode them.
 
 ![frontend-backend](tl-fe-be.png)
 
@@ -50,6 +50,8 @@ and out of order execution to execute instructions speculatively ahead.
 
 This speculation can go wrong and work may need to be discarded. 
 TopDown captures that in the *Bad Speculation* node.
+
+!(pipeline)(pipeline.png)
 
 *Backend Bound* means the actual computation is the bottle neck.
 Most computations (such as adds) can be done in a single cycle,
@@ -91,7 +93,7 @@ but need to be explicitely enabled with the --metrics option.
 toplev is a tool, part of [pmu-tools](http://github.com/andikleen/pmu-tools), that implements
 TopDown on top of [Linux perf](https://perf.wiki.kernel.org/index.php/Main_Page)
 
-TopDown identifiers bottlenecks in executing CPU bound code. It makes no judgements
+TopDown identifiers bottlenecks in executing CPU bound code. It makes no judgments
 on how efficient the algorithms in the workloads are. It also cannot identify
 the real bottleneck in code that is not bound by CPU (see below)
 
@@ -100,8 +102,8 @@ the real bottleneck in code that is not bound by CPU (see below)
 toplev runs on Linux and requires the perf tool to be installed. toplev also
 requires a PMU, which needs to be enabled when running in a VM.
 
-Toplev requires internet access at least once to download the event lists
-for the current CPU (if you do not have internet access please see [here](... wiki ...)
+Toplev requires Internet access at least once to download the event lists
+for the current CPU (if you do not have Internet access please see [here](https://github.com/andikleen/pmu-tools/wiki/Running-ocperf-toplev-when-not-on-the-internet.md)
 In corporate networks this may require setting up a https proxy.
 
 pmu-tools is on a [rolling release](http://en.wikipedia.org/wiki/Rolling_release) model, so there are no releases per se.
@@ -124,7 +126,8 @@ non root:
 
 	% sudo sysctl -p 'kernel.perf_event_paranoid=-1'
 
-or add the line to /etc/sysctl.conf.  Note that this mode is not secure.
+or add the line to /etc/sysctl.conf.  Note that this mode is not secure,
+it allows everyone on the system to measure all code running on it.
 
 toplev also requires disabling the NMI watchdog. Use
 
@@ -134,7 +137,7 @@ or also add the line to /etc/sysctl.conf
 
 Then toplev can be executed directly in other directories.
 
-The first run needs to connect to the internet. Later runs as the same user
+The first run needs to connect to the Internet. Later runs as the same user
 have the event list cached in ~/.cache/pmu-events and can operate offline.
 Note that if you need to set up a proxy and use toplev with sudo you may need
 to set the proxy up for the sudo user.
@@ -152,7 +155,7 @@ Counting is quite accurate, but it does not directly identify where in a program
 a particular problem is occurring. This can be only done with a sampling
 tool, that records program locations of hot code. Essentially toplev can tell
 you "what" happens, but it has only limited capabilities on "where" something
-happens, as it focussed on counting. There is a limited experimental capability
+happens, as it focused on counting. There is a limited experimental capability
 to use sampling to identify the location of identified workload bottlenecks.
 
 One typical scenario is that you already know from sampling with a standard
@@ -162,7 +165,7 @@ is slow.
 
 # Being CPU bound
 
-The first step is to identify if the program is really bound on the CPU.
+The first step is to identify if the program is really bound by the CPU.
 TopDown can only help for CPU bound problems. If the bottleneck is somewhere
 else other methologies must be used.  Non CPU bottlenecks can be networking,
 blocking latencies (such as synchronization), disk IO, graphics cards and
@@ -177,7 +180,7 @@ can be used.
 
 TopDown is a methology to identify CPU bottle-necks. It finds the bottleneck of whatever
 code is executing. It does not know if the code does unnecessary work. Often before
-tuning topdown it is a good idea to use a sampling profiler to examine algorithmic issues.
+tuning TopDown it is a good idea to use a sampling profiler to examine algorithmic issues.
 But when "low hanging fruit" in this area have been exhausted it can be good
 to focus on the CPU execution.
 
@@ -202,26 +205,26 @@ We run it at Level 1 to avoid any multi-plexing.
 	Will measure complete system.
 	Using level 1.
 	...
-	C0    BAD     Bad_Speculation:                 31.66% 
+	C0    BAD     Bad_Speculation:		 31.66%
 		This category reflects slots wasted due to incorrect
 		speculations, which include slots used to allocate uops that
 		do not eventually get retired and slots for which allocation
 		was blocked due to recovery from earlier incorrect
 		speculation...
-	C1    FE      Frontend_Bound:                  42.46% 
+	C1    FE      Frontend_Bound:		  42.46%
 		This category reflects slots where the Frontend of the
 		processor undersupplies its Backend...
-	C1    BE      Backend_Bound:                   27.25% 
+	C1    BE      Backend_Bound:		   27.25%
 		This category reflects slots where no uops are being
 		delivered due to a lack of required resources for accepting
 		more uops in the Backend of the pipeline...
-	C0-T0 CPU utilization:                           0.00 CPUs
+	C0-T0 CPU utilization:			   0.00 CPUs
 		Number of CPUs used...
-	C0-T1 CPU utilization:                           0.00 CPUs
-	C1-T0 CPU utilization:                           0.00 CPUs
-	C1-T1 CPU utilization:                           0.00 CPUs
+	C0-T1 CPU utilization:			   0.00 CPUs
+	C1-T0 CPU utilization:			   0.00 CPUs
+	C1-T1 CPU utilization:			   0.00 CPUs
 
-toplev prints a descripting each time a node is first printed. By default
+toplev prints a description each time a node is first printed. By default
 it shows a short description, long descriptions can be enabled with --long-desc.
 In further examples we disable the descriptions to get shorter output.
 
@@ -235,30 +238,32 @@ just bind it to a known cpu core and use --core to filter the output on that cor
 	Will measure complete system.
 	Using level 1.
 	...
-	C0    BAD     Bad_Speculation:                 33.29% 
-	C0-T0 CPU utilization:                           0.00 CPUs
-	C0-T1 CPU utilization:                           0.00 CPUs
+	C0    BAD     Bad_Speculation:		 33.29%
+	C0-T0 CPU utilization:			   0.00 CPUs
+	C0-T1 CPU utilization:			   0.00 CPUs
+
+The taskset technique also works with multiple threads by binding to more CPUs,
+and filtering by those.
 
 So bc is limited by Bad Speculation. We could now select more nodes and analyze the problem
 in more details.
 
-On multithreaded workloads it is also possible to bind to a number of cores and filter by them.
-
-If you know the workload is single threaded and can ensure an otherwise
+If the workload is know single threaded and can ensure an otherwise
 idle system it is also possible to use the --single-thread option:
 
 	% toplev.py --no-desc --single-thread bash -c 'echo "7^199999" | bc > /dev/null'
 	..
-	BAD     Bad_Speculation:                 32.65% 
-	CPU utilization:                           0.00 CPUs
+	BAD     Bad_Speculation:		 32.65%
+	CPU utilization:			   0.00 CPUs
 
 perf will automatically follow the program on all CPUs. This option also does not require
-any root or perf_event_paranoid rights. However it is only valid for the single thread
+any root or perf_event_paranoid rights. It makes the data analysis easier, as there
+is only a single output for each node. However it is only valid for the single thread
 case with an idle system.
 
 Programs often behave very differently in their initialization phase than later. For accurate
 measurements it is often useful to skip that phase. This can be done with the -D xxx option,
-with xxx being the number of ms to skip (requires recent perf).  When the program runs long
+with xxx being the number of milli-seconds to skip (requires recent perf).  When the program runs long
 enough this is typically not needed, but it helps improve accuracy for shorter tests.
 
 By default toplev measures both kernel and user code. If you are only interested in
@@ -267,9 +272,10 @@ as interrupts are filtered out. There is also a --kernel option to only measure 
 code.
 
 On complex workloads with multiple phases it can be also useful to measure intervals.
-This can be specified with the -I xxx option, with xxx being the number of ms of the interval.
+This can be specified with the -I xxx option, with xxx being the number of milli-seconds
+of the interval. perf requires a minimum of 100ms in the interval.
 Toplev will output a measurement for each interval. This tends to generate a lot of data,
-so it can be then useful to plot the output (see later chapter).
+so it can be then useful to plot the output.
 
 # Selecting the right level and multiplexing
 
@@ -278,8 +284,8 @@ that can measure events at the same time. Any toplev with level larger than one,
 or any additional CPU metrics enabled, needs more counters than physically enabled.
 In this case the kernel driver will start multiplexing and regularly change the event groups
 every timer tick (between 1ms and 10ms, typically 2.5ms, depending on the kernel configuration)
-Multiplexing can cause measurement errors, as several nodes in TopLev need to correlate
-data from muliple groups. It works best on workloads that do the same thing over and over,
+Multiplexing can cause measurement errors, as the formulas in several nodes in toplev need to correlate
+data from multiple groups. It works best on workloads that do the same thing over and over,
 but not so good when the workload executes many different short events.
 
 For more details and for workarounds for problems see
@@ -289,11 +295,11 @@ Level 1 (-l1) and no metrics enabled should run without multiplexing, as long as
 no other workload using the PMU is active and no bug workarounds are active.
 It is usually a good idea to start analyzing without multiplexing.
 
-Higher levels and metrics give additional information, but also add multiplexing, 
+Higher levels and metrics give additional information, but also add multiplexing,
 so can add errors from that.
 
 If the workload is very repeatable multiplexing can be turned off with --no-multiplex.
-This will rerun the workload as many times as needed.  
+This will rerun the workload as many times as needed.
 Disabling HyperThreading in the BIOS doubles the number of generic counters and will
 decrease multiplexing.
 
@@ -310,18 +316,21 @@ Let us start with the simple python implementation.
 	def sum_naive_python():
 	    result = 0
 	    for i in data:
-                result += i
-    	    return result
+		result += i
+	    return result
 
-We run this with level toplev, skipping the initialization phase (about 80 ms). In general
-it is difficult to measure too short running programs (too many other effects dominate).
-In this case we tune the program to run at least for a few seconds by iterating 
-the test 5000 times.
+We run this with level toplev, skipping the initialization phase (about 80 ms). This is
+useful technique with short programs to get better measurements (I measured the initialization
+phase before by just printing the time at the top of the program)
+
+In general it is more difficult to measure too short running programs
+(too many other effects dominate).  In this case we tune the program
+to run at least for a few seconds by iterating the test 5000 times.
 
 	% toplev.py -D 80 -l1  --no-desc  --core C0 taskset -c 0  python first.py  numbers
 	..
-	C0    FE      Frontend_Bound:                  22.08% 
-	C0    RET     Retiring:                        75.01% 
+	C0    FE      Frontend_Bound:		  22.08%
+	C0    RET     Retiring:			75.01%
 
 So python is a little frontend bound, but has no other issues visible from toplev.
 Any improvements here would be likely at the algorithmic level (or using
@@ -333,20 +342,20 @@ runs long enough (we loop the benchmarked function 5000 times)
 
 	% toplev.py -D 80 -l3  --core C0 taskset -c 0  python first.py  numbers
 	...
-	C0    FE      Frontend_Bound:                         21.91% 
-	C0    FE      Frontend_Bound.Frontend_Bandwidth:      15.91% 
-	C0    FE      Frontend_Bound.Frontend_Bandwidth.DSB:  32.11% 
+	C0    FE      Frontend_Bound:			 21.91%
+	C0    FE      Frontend_Bound.Frontend_Bandwidth:      15.91%
+	C0    FE      Frontend_Bound.Frontend_Bandwidth.DSB:  32.11%
 		This metric represents Core cycles fraction in which CPU was
 		likely limited due to DSB (decoded uop cache) fetch
 		pipeline...
-	C0    RET     Retiring:                               74.97% 
-	C0    RET     Retiring.Base:                          74.88% 
+	C0    RET     Retiring:			       74.97%
+	C0    RET     Retiring.Base:			  74.88%
 
 The frontend bottleneck is the decoded uop cache. The descriptions are shortened,
 use --long-desc to see longer descriptions.
 
 Let us examine the second python version from beating the compiler. The code
-was all run on my Intel Core i7-4600U(Haswell) laptop with Turbo enabled. This version uses
+was all run on my Intel Core i7-4600U (Haswell) laptop with Turbo enabled. This version uses
 the sum() builtin in python to sum up the numbers, so that more execution is pushed
 from the interpreter to the python C core. In this case we also know the python
 code is single-threaded (and the rest of the system is idle), so --single-thread
@@ -357,9 +366,9 @@ can be used which avoids the need for taskset and gives cleaner output:
 
 	% toplev.py --single-thread -l3 -D 80 python second.py   numbers
 	...
-	FE      Frontend_Bound:                         27.40% 
-	FE      Frontend_Bound.Frontend_Bandwidth:      23.20% 
-	FE      Frontend_Bound.Frontend_Bandwidth.DSB:  46.30% 
+	FE      Frontend_Bound:			 27.40%
+	FE      Frontend_Bound.Frontend_Bandwidth:      23.20%
+	FE      Frontend_Bound.Frontend_Bandwidth.DSB:  46.30%
 		This metric represents Core cycles fraction in which CPU was
 		likely limited due to DSB (decoded uop cache) fetch
 		pipeline...
@@ -380,10 +389,11 @@ Now let us move on to a standard C implementation, which should be much faster:
 	    return res;
 	}
 
-This loop is compiled with gcc 4.8.3 with optimization turned off:
+This loop is compiled in a simple test harness with gcc 4.8.3 with optimization turned off and
+measured with toplev:
 
 	% toplev.py -l1 --single-thread --force-events ./c1-unoptimized  numbers
-	BE      Backend_Bound:                   60.34% 
+	BE      Backend_Bound:		   60.34%
 		This category reflects slots where no uops are being
 		delivered due to a lack of required resources for accepting
 		more uops in the Backend of the pipeline...
@@ -392,14 +402,14 @@ This version runs over 4 times faster than the python version. The bottleneck
 has completely moved into the Backend. We can look at it more closely at Level 3:
 
 	% toplev.py -l1 --single-thread --force-events ./c1-unoptimized  numbers
-	BE      Backend_Bound:                          60.42% 
-	BE/Mem  Backend_Bound.Memory_Bound:             32.23% 
-	BE/Mem  Backend_Bound.Memory_Bound.L1_Bound:    32.44% 
+	BE      Backend_Bound:			  60.42%
+	BE/Mem  Backend_Bound.Memory_Bound:	     32.23%
+	BE/Mem  Backend_Bound.Memory_Bound.L1_Bound:    32.44%
 		This metric represents how often CPU was stalled without
 		missing the L1 data cache...
 		Sampling events:  mem_load_uops_retired.l1_hit:pp,mem_load_uops_retired.hit_lfb:pp
-	BE/Core Backend_Bound.Core_Bound:               45.93% 
-	BE/Core Backend_Bound.Core_Bound.Ports_Utilization: 45.93% 
+	BE/Core Backend_Bound.Core_Bound:	       45.93%
+	BE/Core Backend_Bound.Core_Bound.Ports_Utilization: 45.93%
 		This metric represents cycles fraction application was
 		stalled due to Core computation issues (non divider-
 		related)...
@@ -409,8 +419,8 @@ gcc code tends to store all variables on the stack, as it does not do full regis
 optimization. We can turn on the optimizer with -O2 and see what happens:
 
 	% toplev.py -l3 --single-thread ./c1-o2  numbers
-	RET     Retiring:                               83.66% 
-	RET     Retiring.Base:                          83.62% 
+	RET     Retiring:			       83.66%
+	RET     Retiring.Base:			  83.62%
 		This metric represents slots fraction where the CPU was
 		retiring uops not originated from the microcode-sequencer...
 		Sampling events:  inst_retired.prec_dist:pp
@@ -418,7 +428,7 @@ optimization. We can turn on the optimizer with -O2 and see what happens:
 Yes the L1 boundedness completely goes away and the workload spends
 most of the time retiring, which is good. This version is also ~85%
 faster than the unoptimized C version. Note these large benefits are somewhat
-of an extreme case and may totally vary on what the code does. 
+of an extreme case and may totally vary on what the code does.
 
 One way to optimize retiring would be to vectorize the code, and do
 more work on every instruction. In gcc -O3 enables the vectorizer.
@@ -432,22 +442,21 @@ or with AVX2 enabled the even more mysterious:
 	c1.c:9: note: step unknown.
 	c1.c:9: note: reduction: not commutative/associative: _29 = (long unsigned int) i_36;
 
-Instead we can try the hand optimized inline assembler AVX2 version from the original [blog post](http://www.roguelazer.com/2015/02/beating-the-compiler/). This should reduce Retiring, because it will do upto 8 additions in each SIMD instruction. In additional it uses aggressive unrolling. The code unfortunately is not compatible with my gcc 4.8, so I am building it with LLVM clang 3.5.  Again the code speeds up dramatically, nearly an order of magnitude. Looking at the bottlenecks they have moved
-again.
+Instead we can try roguelazer's hand optimized inline assembler AVX2 version from the original [blog post](http://www.roguelazer.com/2015/02/beating-the-compiler/). This should reduce *Retiring*, because it will do upto 8 additions in each SIMD instruction. In additional it uses aggressive unrolling. The code unfortunately is not compatible with my gcc 4.8 (needs 4.9+ for full AVX2 support), so I am building it with LLVM clang 3.5.  Again the code speeds up dramatically, nearly an order of magnitude. Looking at the pipeline bottlenecks they have moved again.
 
 	% toplev.py -l3 --single-thread ./c-asm  numbers
-	BE      Backend_Bound:                          64.15% 
-	BE/Mem  Backend_Bound.Memory_Bound:              ...
-	BE/Mem  Backend_Bound.Memory_Bound.L1_Bound:    49.32% 
+	BE      Backend_Bound:			  64.15%
+	BE/Mem  Backend_Bound.Memory_Bound:	      ...
+	BE/Mem  Backend_Bound.Memory_Bound.L1_Bound:    49.32%
 		This metric represents how often CPU was stalled without
 		missing the L1 data cache...
 		Sampling events:  mem_load_uops_retired.l1_hit:pp,mem_load_uops_retired.hit_lfb:pp
-	BE/Mem  Backend_Bound.Memory_Bound.L3_Bound:    48.68% 
+	BE/Mem  Backend_Bound.Memory_Bound.L3_Bound:    48.68%
 		This metric represents how often CPU was stalled on L3 cache
 		or contended with a sibling Core...
 		Sampling events:  mem_load_uops_retired.l3_hit:pp
-	BE/Core Backend_Bound.Core_Bound:               28.27% 
-	BE/Core Backend_Bound.Core_Bound.Ports_Utilization: 28.27% 
+	BE/Core Backend_Bound.Core_Bound:	       28.27%
+	BE/Core Backend_Bound.Core_Bound.Ports_Utilization: 28.27%
 		This metric represents cycles fraction application was
 		stalled due to Core computation issues (non divider-
 		related)...
@@ -461,7 +470,7 @@ is core execution.
 When analyzing more complex, less well understood workloads we typically need
 to use intervals (using the -I option). The output becomes then too complicated
 to be easily read. When not using the standard plot options in toplev we
-can also use other programs, by using a CSV file (with -x,)
+can also use other programs, by using a comma-separated CSV file (with -x,)
 
 For example looking at a Linux kernel build:
 
@@ -469,7 +478,7 @@ For example looking at a Linux kernel build:
 	...
 
 The resulting CSV file needs to be normalized, so that each measurement becomes
-a column. This can be done with interval-normalize.py. 
+a column. This can be done with interval-normalize.py.
 
 	% interval-normalize.py tl-build.csv > tl-build-n.csv
 
@@ -478,15 +487,15 @@ Then we can analyze it with standard toolkits, like R:
 	% R
 	...
 	> data <- read.csv("tl-build-n.csv")
-	
+
 # Sampling with toplev
 
 As mentioned earlier toplev is primarily a sampling tool. But after a bottleneck has been
-identified it can be still very useful to know where it happens. TopDown has an experimental 
+identified it can be still very useful to know where it happens. TopDown has an experimental
 feature to directly point to sampling events for specific bottlenecks to identify the
 actual code. This is implemented using sampling events. You may have seen the "Sampling events" lines
-in the example outputs earlier. These can be executed with ocperf to investigate
-a particular node:
+in the example outputs earlier. These can be executed with ocperf (also in pmu-tools) to investigate
+a particular node. ocperf is a perf wrapper that resolves Intel event names.
 
 	% ocperf.py record -e mem_load_uops_retired.l1_hit:pp workload
 	% perf report
@@ -498,15 +507,16 @@ interval when "sleep X" is used) and requires the workload to not change much.
 
 ## Skid
 
-As a word of caution some of these events have considerable skid. All sampling
-is imprecise, as there is a delay from the even to triggering a sample, but
-during that time the state of the pipeline changes.  The CPU
-can only sample when retiring an instruction, but the bottleneck may be
-far away from that point. Especially Frontend events tend to have a very high
-Skid, but also others can be far away. In general only PEBS events (ending with :pp)
-are reasonably accurate, but even those can have visible or even systematic skid.
-Skid can also cause shadow effects where some particular code is never sampled,
-even though it is a bottleneck.
+As a word of caution some of these events have considerable skid. All
+sampling is imprecise, as there is a delay from the even to triggering
+a sample, but during that time the state of the pipeline changes. The
+CPU can only sample when retiring an instruction, but the retiring the
+execution that caused thebottleneck may be far away from that
+point. Especially *Frontend* events tend to have a very high skid, but
+also others can be far away. In general only PEBS events (ending with
+:pp) are reasonably accurate, but even those can have visible or even
+systematic skid.  Skid can also cause shadow effects where some
+particular code is never sampled, even though it is a bottleneck.
 
 # Argument reference
 
@@ -549,7 +559,7 @@ Also available with ``toplev.py --help''
 	  --core CORE	   Limit output to cores. Comma list of Sx-Cx-Tx. All
 				parts optional.
 	  --single-thread, -S   Measure workload as single thread. Workload must run single
-                        threaded. In SMT mode other thread must be idle.
+			threaded. In SMT mode other thread must be idle.
 	  --long-desc		Print long descriptions.
 
 	Other perf arguments allowed (see the perf documentation)
@@ -562,11 +572,11 @@ Also available with ``toplev.py --help''
 
 # Common problems
 
-If you have problems downloading event files see 
+If you have problems downloading event files see
 [running toplev when not on the internet](https://github.com/andikleen/pmu-tools/wiki/Running-ocperf-toplev-when-not-on-the-internet).
 
 If you have problems with the kernel support or toplev tells you it is disabling nodes see
-[kernel support](https://github.com/andikleen/pmu-tools/wiki/toplev-kernel-support). 
+[kernel support](https://github.com/andikleen/pmu-tools/wiki/toplev-kernel-support).
 
 Finally if the results are not as expected please see
 [reasons for measuring issues)(https://github.com/andikleen/pmu-tools/wiki/reasons-for-toplev-measuring-issues).
