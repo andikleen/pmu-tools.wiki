@@ -288,6 +288,8 @@ Multiplexing can cause measurement errors, as the formulas in several nodes in t
 data from multiple groups. It works best on workloads that do the same thing over and over,
 but not so good when the workload executes many different short events.
 
+![Multiplexing overview](multiplexing.png)
+
 For more details and for workarounds for problems see
 [reasons for measuring issues)(https://github.com/andikleen/pmu-tools/wiki/reasons-for-toplev-measuring-issues).
 
