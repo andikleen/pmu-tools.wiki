@@ -51,7 +51,7 @@ and out of order execution to execute instructions speculatively ahead.
 This speculation can go wrong and work may need to be discarded. 
 TopDown captures that in the *Bad Speculation* node.
 
-!(pipeline)(pipeline.png)
+![pipeline](pipeline.png)
 
 *Backend Bound* means the actual computation is the bottle neck.
 Most computations (such as adds) can be done in a single cycle,
@@ -176,7 +176,7 @@ for a good overview of finding problems generically. For some areas, such
 as IO or synchronization latencies specialized tools like [latencytop](http://www.latencytop.org)
 can be used.
 
-!(cpu-vs-other-bottlenecks)[other-bottlenecks.png]
+![cpu-vs-other-bottlenecks](other-bottlenecks.png)
 
 TopDown is a methology to identify CPU bottle-necks. It finds the bottleneck of whatever
 code is executing. It does not know if the code does unnecessary work. Often before
