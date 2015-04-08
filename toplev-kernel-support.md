@@ -2,15 +2,17 @@
 
 toplev uses many events and is quite demanding on the kernel PMU code, so it may need kernel updates or bug work arounds to fix issues in the perf driver. The only way to update the perf driver is to update the kernel. 
 
+toplev automatically disables events that appear to not be properly supported by the current kernel. This can be overriden
+with the --force-events option (but that may lead to wrong results).  The disabling heuristic looks at the kernel version and does not handle kernel patch backports.
+
 Known issues are documented here.
 
 Issues affecting up-to-date systems (as of 3.19):
 
 * On IvyBridge, some level 3 memory nodes are not supported because their events have been disabled in the kernel since 3.9. The current workaround is to revert the [guilty commit](https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/Documentation?id=741a698f420c34c458294a6accecfbad702a7c52)
-or apply this [simple patch](http://halobates.de/ivb-allow-mem-load-uops). Eventually this should be fixed with this [complicated patch kit](http://lkml.iu.edu/hypermail/linux/kernel/1406.0/02808.html). So far it did not make it into any kernel release.
+or apply this [simple patch](http://halobates.de/ivb-allow-mem-load-uops). Eventually this should be fixed with this [complicated patch kit](http://lkml.iu.edu/hypermail/linux/kernel/1406.0/02808.html). The patch kit is currently queued for 4.1.
 
-* On Haswell the level 3 memory nodes will not schedule correctly and may give not counted. Patch is currently [pending](http://lkml.iu.edu/hypermail/linux/kernel/1503.1/01086.html),
-but has not been added to a kernel release yet.
+* On Haswell the level 3 memory nodes will not schedule correctly and may give not counted. Patch is currently [pending](http://lkml.iu.edu/hypermail/linux/kernel/1503.1/01086.html). The patch is pending for 4.1.
 
 Issues independent of the kernel:
 

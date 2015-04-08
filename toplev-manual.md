@@ -563,6 +563,8 @@ Also available with ``toplev.py --help''
 	  --single-thread, -S   Measure workload as single thread. Workload must run single
 			threaded. In SMT mode other thread must be idle.
 	  --long-desc		Print long descriptions.
+	  --force-events        Assume kernel supports all events. May give wrong
+                        results.
 
 	Other perf arguments allowed (see the perf documentation)
 	After -- perf arguments conflicting with toplev can be used.
