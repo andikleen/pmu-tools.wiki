@@ -598,5 +598,7 @@ Finally if the results are not as expected please see
 
 # Acknowledgments
 
-TopDown is developed by Ahmad Yasin. Oliver Frommel helped with the manual.
+toplev / pmu-tools is written by Andi Kleen.
+The TopDown methology is developed by Ahmad Yasin. Oliver Frommel helped with the manual.
+Thanks to everyone who reported bugs.
 
