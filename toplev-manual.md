@@ -492,7 +492,7 @@ Then we can analyze it with standard toolkits, like R:
 
 # Sampling with toplev
 
-As mentioned earlier toplev is primarily a sampling tool. But after a bottleneck has been
+As mentioned earlier toplev is primarily a countin tool. After a bottleneck has been
 identified it can be still very useful to know where it happens. TopDown has an experimental
 feature to directly point to sampling events for specific bottlenecks to identify the
 actual code. This is implemented using sampling events. You may have seen the "Sampling events" lines
