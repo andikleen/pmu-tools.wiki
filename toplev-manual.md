@@ -316,7 +316,7 @@ Let us start with the simple python implementation.
 def sum_naive_python():
     result = 0
     for i in data:
-	result += i
+        result += i
     return result
 ```
 
@@ -390,7 +390,7 @@ int sum_simple(int* vec, size_t vecsize)
     int res = 0;
     int i;
     for (i = 0; i < vecsize; ++i) {
-	res += vec[i];
+        res += vec[i];
     }
     return res;
 }
@@ -444,7 +444,7 @@ to a somewhat mysterious (from -ftree-vectorizer-verbose=2)
 
 	c1.c:9: note: not vectorized: not suitable for gather load _32 = *_31;
 
-or with AVX2 enabled the even more mysterious:
+or with [AVX2](http://en.wikipedia.org/wiki/Advanced_Vector_Extensions) enabled the even more mysterious:
 
 	c1.c:9: note: step unknown.
 	c1.c:9: note: reduction: not commutative/associative: _29 = (long unsigned int) i_36;
