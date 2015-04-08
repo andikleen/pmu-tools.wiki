@@ -1,7 +1,6 @@
 # Measuring workloads with toplev
 
-A note on terminology: toplev is the tool described here. TopDown is the generic methology.
-toplev is an implementation of TopDown for Linux on Intel CPUs. The terms are used interchangedly.
+The terms are used interchangedly.
 
 ## TopDown High level overview
 
@@ -20,7 +19,7 @@ detailed. Let us look at Level 1:
 
 ![Top Down Level 1](simple.png)
 
-These are the top level (Level 1) nodes, each representing a bottle neck. toplev computes
+These are the top level (Level 1) nodes, each representing a bottle neck. TopDown computes
 the percent each bottleneck limits the performance of the computation
 	
 *Frontend Bound* means the part of the core that fetches instructions is the bottleneck.
@@ -72,9 +71,6 @@ for a two level model for IvyBridge.
 
 ![two level model](level2.png) 
 
-In toplev the -lXX option sets the depth of the tree to measure.
-For example -l1 will measure Level 1 only.
-
 For more details please see the [full hierarchy](http://halobates.de/ivb-hierarchy.svg)
 and the [TopDown papers](https://sites.google.com/site/analysismethods/yasin-pubs).
 The actual hierarchy can also vary by CPU type.
@@ -91,11 +87,16 @@ such as context switches or interrupts.
 # toplev tool overview
 
 toplev is a tool, part of [pmu-tools](http://github.com/andikleen/pmu-tools), that implements
-TopDown on top of [Linux perf](https://perf.wiki.kernel.org/index.php/Main_Page)
+TopDown on top of [Linux perf](https://perf.wiki.kernel.org/index.php/Main_Page) for Intel CPUs.
 
-TopDown identifiers bottlenecks in executing CPU bound code. It makes no judgments
+TopDown identifies bottlenecks in executing CPU bound code. It makes no judgments
 on how efficient the algorithms in the workloads are. It also cannot identify
 the real bottleneck in code that is not bound by CPU (see below)
+
+toplev is run on the command line to measure a workload.
+
+In toplev the -lXX option sets the depth of the tree to measure.
+For example -l1 will measure Level 1 only.
 
 # Installation
 
@@ -309,9 +310,8 @@ decrease multiplexing.
 
 We are measuring some examples from [beating the compiler](http://www.roguelazer.com/2015/02/beating-the-compiler/).
 This is a tutorial that implements a simple problem -- summing an array of numbers -- first in a high
-level scripting language and then with increasingly optimized low level implements.
-
-Here we use toplev to find the bottleneck of some of the implements
+level scripting language and then with increasingly optimized low level implementations.
+The code was all run on my Intel Core i7-4600U (Haswell) laptop with Turbo enabled.
 
 Let us start with the simple python implementation.
 
@@ -356,15 +356,17 @@ runs long enough (we loop the benchmarked function 5000 times)
 The frontend bottleneck is the decoded uop cache. The descriptions are shortened,
 use --long-desc to see longer descriptions.
 
-Let us examine the second python version from beating the compiler. The code
-was all run on my Intel Core i7-4600U (Haswell) laptop with Turbo enabled. This version uses
+Let us examine the second python version from beating the compiler.  This version uses
 the sum() builtin in python to sum up the numbers, so that more execution is pushed
-from the interpreter to the python C core. In this case we also know the python
-code is single-threaded (and the rest of the system is idle), so --single-thread
-can be used which avoids the need for taskset and gives cleaner output:
+from the interpreter to the python C core.
 
+	```
 	def sum_builtin_python():
 	    return sum(data)
+
+In this case we also know the python
+code is single-threaded (and the rest of the system is idle), so --single-thread
+can be used which avoids the need for taskset and gives cleaner output:
 
 	% toplev.py --single-thread -l3 -D 80 python second.py   numbers
 	...
@@ -381,6 +383,7 @@ icache.
 
 Now let us move on to a standard C implementation, which should be much faster:
 
+	```
 	int sum_simple(int* vec, size_t vecsize)
 	{
 	    int res = 0;
@@ -444,7 +447,7 @@ or with AVX2 enabled the even more mysterious:
 	c1.c:9: note: step unknown.
 	c1.c:9: note: reduction: not commutative/associative: _29 = (long unsigned int) i_36;
 
-Instead we can try roguelazer's hand optimized inline assembler AVX2 version from the original [blog post](http://www.roguelazer.com/2015/02/beating-the-compiler/). This should reduce *Retiring*, because it will do upto 8 additions in each SIMD instruction. In additional it uses aggressive unrolling. The code unfortunately is not compatible with my gcc 4.8 (needs 4.9+ for full AVX2 support), so I am building it with LLVM clang 3.5.  Again the code speeds up dramatically, nearly an order of magnitude. Looking at the pipeline bottlenecks they have moved again.
+Instead we can try roguelazers hand optimized inline assembler AVX2 version from the original [blog post](http://www.roguelazer.com/2015/02/beating-the-compiler/). This should reduce *Retiring*, because it will do upto 8 additions in each SIMD instruction. In additional it uses aggressive unrolling. The code unfortunately is not compatible with my gcc 4.8 (needs 4.9+ for full AVX2 support), so I am building it with LLVM clang 3.5.  Again the code speeds up dramatically, nearly an order of magnitude. Looking at the pipeline bottlenecks they have moved again.
 
 	% toplev.py -l3 --single-thread ./c-asm  numbers
 	BE      Backend_Bound:			  64.15%
@@ -527,44 +530,47 @@ Also available with ``toplev.py --help''
 	usage: toplev [options] perf-arguments
 
 	optional arguments:
-	  -h, --help	    show this help message and exit
-	  --verbose, -v	 Print all results even when below threshold
-	  --kernel	      Only measure kernel code
-	  --user		Only measure user code
+	  -h, --help            show this help message and exit
+	  --verbose, -v         Print all results even when below threshold
+	  --kernel              Only measure kernel code
+	  --user                Only measure user code
 	  --print-group, -g     Print event group assignments
-	  --no-desc	     Do not print event descriptions
+	  --no-desc             Do not print event descriptions
 	  --csv CSV, -x CSV     Enable CSV mode with specified delimeter
 	  --interval INTERVAL, -I INTERVAL
 				Enable interval mode with ms interval
 	  --output OUTPUT, -o OUTPUT
 				Set output file
-	  --graph	       Automatically graph interval output with tl-barplot.py
-	  --title TITLE	 Set title of graph
-	  --xkcd		Use xkcd plotting mode for graph
+	  --graph               Automatically graph interval output with tl-barplot.py
+	  --graph-cpu GRAPH_CPU
+				CPU to graph using --graph
+	  --title TITLE         Set title of graph
+	  --xkcd                Use xkcd plotting mode for graph
 	  --level LEVEL, -l LEVEL
 				Measure upto level N (max 5)
-	  --metrics, -m	 Print extra metrics
-	  --raw		 Print raw values
-	  --sw		  Measure perf Linux metrics
-	  --tsx		 Measure TSX metrics
-	  --all		 Measure everything available
-	  --frequency	   Measure frequency
-	  --no-group	    Dont use groups
-	  --no-multiplex	Do not multiplex, but run the workload multiple times
+	  --metrics, -m         Print extra metrics
+	  --raw                 Print raw values
+	  --sw                  Measure perf Linux metrics
+	  --tsx                 Measure TSX metrics
+	  --all                 Measure everything available
+	  --frequency           Measure frequency
+	  --no-group            Dont use groups
+	  --no-multiplex        Do not multiplex, but run the workload multiple times
 				as needed. Requires reproducible workloads.
-	  --show-sample	 Show command line to rerun workload with sampling
-	  --run-sample	  Automatically rerun workload with sampling
+	  --show-sample         Show command line to rerun workload with sampling
+	  --run-sample          Automatically rerun workload with sampling
 	  --valcsv VALCSV, -V VALCSV
 				Write raw counter values into CSV file
-	  --stats	       Show statistics on what events counted
-	  --power	       Display power metrics
-	  --core CORE	   Limit output to cores. Comma list of Sx-Cx-Tx. All
+	  --stats               Show statistics on what events counted
+	  --power               Display power metrics
+	  --core CORE           Limit output to cores. Comma list of Sx-Cx-Tx. All
 				parts optional.
-	  --single-thread, -S   Measure workload as single thread. Workload must run single
-			threaded. In SMT mode other thread must be idle.
-	  --long-desc		Print long descriptions.
+	  --single-thread, -S   Measure workload as single thread. Workload must run
+				single threaded. In SMT mode other thread must be
+				idle.
+	  --long-desc           Print long descriptions instead of abbreviated ones.
 	  --force-events        Assume kernel supports all events. May give wrong
-                        results.
+				results.
 
 	Other perf arguments allowed (see the perf documentation)
 	After -- perf arguments conflicting with toplev can be used.
@@ -582,7 +588,7 @@ For problems with the kernel support or toplev tells you it is disabling nodes s
 [kernel support](https://github.com/andikleen/pmu-tools/wiki/toplev-kernel-support).
 
 Finally if the results are not as expected please see
-[reasons for measuring issues)(https://github.com/andikleen/pmu-tools/wiki/reasons-for-toplev-measuring-issues).
+[reasons for measuring issues](https://github.com/andikleen/pmu-tools/wiki/reasons-for-toplev-measuring-issues).
 
 # Other implementations of TopDown
 
