@@ -318,7 +318,7 @@ def sum_naive_python():
     for i in data:
 	result += i
     return result
-'''
+```
 
 We run this with level toplev, skipping the initialization phase (about 80 ms). This is a
 useful technique with short programs to get better measurements (I measured the initialization
@@ -363,7 +363,7 @@ from the interpreter to the Python C core.
 ```c
 def sum_builtin_python():
     return sum(data)
-'''
+```
 
 In this case we also know the python
 code is single-threaded (and the rest of the system is idle), so ```--single-thread```
@@ -394,7 +394,7 @@ int sum_simple(int* vec, size_t vecsize)
     }
     return res;
 }
-'''
+```
 
 This loop is compiled in a simple test harness with gcc 4.8.3 with optimization turned off and
 measured with toplev:
