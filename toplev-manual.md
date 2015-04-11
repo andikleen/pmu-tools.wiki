@@ -6,6 +6,8 @@ When improving the performance of a program it is important to know what the bot
 is. Programs can be bound on IO (the disk or the network), or they can be bound on
 the CPU or on other components, such as the GPU. 
 
+Most CPUs have a PMU (Performance Monitoring Unit). In fact they have multiples one, see [ucevent](https://github.com/andikleen/pmu-tools/tree/master/ucevent) for a tool to monitor other PMUs. This methodology is using the PMU in each core on modern Intel CPUs to measure core bottlenecks.
+
 On a high level we can think of a modern CPU core as a black box where instructions and data
 come in, and results come out.
 
@@ -95,11 +97,14 @@ but need to be explicitely enabled with the --metrics option.
 toplev also supports power measurements (with --power), and software metrics (with --sw),
 such as context switches or interrupts.
 
-
 # Installation
 
 toplev runs on Linux and requires the perf tool to be installed. toplev also
-requires a PMU, which needs to be enabled when running in a VM.
+requires access to the PMU, which needs to be enabled when running in a VM. It needs a recent
+enough Linux kernel (see [toplev kernel support]) and perf tool. 
+
+It supports Intel Core CPUs since Sandy Bridge (3rd generation Core) and derived
+Xeon CPUs. There is limited support for Atom based CPUs.
 
 Toplev requires Internet access at least once to download the event lists
 for the current CPU (if you do not have Internet access please see [here](https://github.com/andikleen/pmu-tools/wiki/Running-ocperf-toplev-when-not-on-the-internet.md)
