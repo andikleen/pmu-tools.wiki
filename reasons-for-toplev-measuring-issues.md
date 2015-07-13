@@ -1,4 +1,4 @@
-# Reasons for top lev measuring issues
+# Reasons for toplev measuring issues
 
 Some nodes do not count on toplev. Here are some common reasons:
 
@@ -7,6 +7,14 @@ Some nodes do not count on toplev. Here are some common reasons:
 - Your kernel is too old. Please see [[toplev kernel support]]
 
 - the event truly does not happen in your workload (that is not uncommon) 
+
+## perf failures
+
+perf fails when running toplev
+
+### "util/evsel.c:9766: get_group_fd: Assertation `!(fd == -1)' failed'
+
+This happens when perf runs out of file descriptors. Either become root and increase ulimit -n .... to a larger value (you can su back to your original user then) or edit /etc/security/limits.conf and increase nofile there
 
 ## Multiplexing problems
 
