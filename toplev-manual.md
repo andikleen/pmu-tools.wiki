@@ -295,13 +295,13 @@ but not so good when the workload executes many different short events.
 ![Multiplexing overview](multiplexing.png)
 
 For more details and for workarounds for problems see
-[reasons for measuring issues)(https://github.com/andikleen/pmu-tools/wiki/reasons-for-toplev-measuring-issues).
+[reasons for measuring issues](https://github.com/andikleen/pmu-tools/wiki/reasons-for-toplev-measuring-issues).
 
 Level 1 (```-l1``) and no metrics enabled should run without multiplexing, as long as
 no other workload using the PMU is active and no bug workarounds are active.
 It is usually a good idea to start analyzing without multiplexing.
 
-Higher levels and metrics give additional information, but also add multiplexingand thus can lead to more errors.
+Higher levels and metrics give additional information, but also adds multiplexing and thus can lead to more measurementg errors.
 
 If the workload is very repeatable multiplexing can be turned off with ```--no-multiplex```.
 This will rerun the workload as many times as needed.
