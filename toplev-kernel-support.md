@@ -19,8 +19,9 @@ or apply this [simple patch](http://halobates.de/ivb-allow-mem-load-uops). Event
 * toplev requires a reasonably recent perf tool. The perf tools is independent of the kernel and can be updated. You can use the PERF=... environment variable to point to the tool to use.
 The one in original 2.6.32 based RHEL6 is too old for example. If that is a problem get a recent kernel source and build the perf tool in tools/perf and use that binary:
 
-	# set up proxy with export https_proxy=... as needed
-	git clone https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+	set up proxy with export https_proxy=... as needed
+	
+        git clone https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
 	cd linux/tools/perf
 	make
 	cp perf /some/where/else
