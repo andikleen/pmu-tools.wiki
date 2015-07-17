@@ -39,10 +39,10 @@ the installed perf.
 
 * The stddev tracking feature (-rXXX) currently requires a tip tree perf.
 
-	git clone https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git
-	git checkout perf/core
-	cd tools/perf
-	make
+        git clone https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git
+        git checkout perf/core
+        cd tools/perf
+        make
 
 This should be fixed in 4.1.
 
