@@ -526,10 +526,15 @@ a sample, but during that time the state of the pipeline changes. The
 CPU can only sample when retiring an instruction, but the retiring the
 execution that caused the bottleneck may be far away from that
 point. Especially *Frontend* events tend to have a very high skid, but
-also others can be far away. In general only PEBS events (ending with
+also others can be far away.
+
+In general only PEBS events (ending with
 :pp) are reasonably accurate, but even those can have visible or even
 systematic skid.  Skid can also cause _shadow effects_ where some
 particular code is never sampled, even though it is a bottleneck.
+
+In summary this means that even if you sample code, the performance issue could be
+somewhere else. Often it is nearby or on the spot though.
 
 # Argument reference
 
