@@ -502,9 +502,8 @@ Then we can analyze it with standard toolkits, like R:
 
 # Sampling with toplev
 
-As mentioned earlier toplev is primarily a sampling tool. But after a bottleneck has been
-identified it can be still very useful to know where it happens. TopDown has an experimental
-feature to directly point to sampling events for specific bottlenecks to identify the
+As mentioned earlier toplev is primarily a counting tool. But after a bottleneck has been
+identified it can be very useful to know where it happens, to make it possible to optimize the code. TopDown has an experimental feature to directly point to sampling events for specific bottlenecks to identify the
 actual code. This is implemented using sampling events. You may have seen the "Sampling events" lines
 in the example outputs earlier. These can be executed with ocperf (also in pmu-tools) to investigate
 a particular node. ocperf is a perf wrapper that resolves Intel event names.
@@ -512,14 +511,16 @@ a particular node. ocperf is a perf wrapper that resolves Intel event names.
 	% ocperf.py record -e mem_load_uops_retired.l1_hit:pp workload
 	% perf report
 
+```perf report''' then shows a histogram of the hottest code and allows browsing the assembler (or source) when available.
+
 With the ```--show-sample``` option ocperf can also directly generate a suitable
 command line to sample. With the ```--run-sample``` option it will also directly
 run it. Note that this requires rerunning the workload (or taking another
-interval when ```sleep X``` is used) and requires the workload to not change much.
+interval when ```sleep X``` is used) and requires the workload to not change behavior much between iterations.
 
 ## Skid
 
-As a word of caution some of these events have considerable skid. All
+As a word of caution some of these events have considerable **skid**. All
 sampling is imprecise, as there is a delay from the even to triggering
 a sample, but during that time the state of the pipeline changes. The
 CPU can only sample when retiring an instruction, but the retiring the
@@ -527,7 +528,7 @@ execution that caused the bottleneck may be far away from that
 point. Especially *Frontend* events tend to have a very high skid, but
 also others can be far away. In general only PEBS events (ending with
 :pp) are reasonably accurate, but even those can have visible or even
-systematic skid.  Skid can also cause shadow effects where some
+systematic skid.  Skid can also cause _shadow effects_ where some
 particular code is never sampled, even though it is a bottleneck.
 
 # Argument reference
@@ -605,5 +606,6 @@ Finally if the results are not as expected please see
 
 toplev / pmu-tools is written by Andi Kleen.
 The TopDown methology is developed by Ahmad Yasin. Oliver Frommel helped with the manual.
-Thanks to everyone who reported bugs.
+Thanks to everyone who reported bugs and submitted patches.
+
 
