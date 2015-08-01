@@ -585,12 +585,12 @@ Also available with ``toplev.py --help''
 				comma separated list, wildcards allowed)
 	  --quiet               Avoid unnecessary status output
 
-Other perf arguments allowed (see the perf documentation)
-After -- perf arguments conflicting with toplev can be used.
+	Other perf arguments allowed (see the perf documentation)
+	After -- perf arguments conflicting with toplev can be used.
 
-Other CPUs can be forced with FORCECPU=name
-This usually requires setting the correct event map with EVENTMAP=...
-Valid CPU names: snb jkt ivb ivt hsw hsx slm bdw simple skl
+	Other CPUs can be forced with FORCECPU=name
+	This usually requires setting the correct event map with EVENTMAP=...
+	Valid CPU names: snb jkt ivb ivt hsw hsx slm bdw simple skl
 
 # Common problems
 For problems downloading event files see
