@@ -7,7 +7,17 @@ with the --force-events option (but that may lead to wrong results).  The disabl
 
 Known issues are documented here.
 
-# Issues affecting up-to-date systems (as of 3.19):
+# Up to 4.3 (in development)
+
+* 4.3 adds Skylake support. However except for PEBS sampling Skylake counting should work with older kernels.
+
+# Up to 4.1
+
+* All previous issues have been fixed
+* SMT support on IvyBridge/Haswell uses exclusion between threads for some events, which may affect the measurement accuracy.
+* Broadwell is supported, but one event is miscounting (under investigation)
+
+# Issues affecting up to 3.19:
 
 * On IvyBridge, some level 3 memory nodes are not supported because their events have been disabled in the kernel since 3.9. The current workaround is to revert the [guilty commit](https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/Documentation?id=741a698f420c34c458294a6accecfbad702a7c52)
 or apply this [simple patch](http://halobates.de/ivb-allow-mem-load-uops). Eventually this should be fixed with this [complicated patch kit](http://lkml.iu.edu/hypermail/linux/kernel/1406.0/02808.html). The patch kit is currently queued for 4.1.
