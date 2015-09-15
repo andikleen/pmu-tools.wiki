@@ -11,6 +11,7 @@ Known issues are documented here.
 
 * 4.3 adds Skylake support. However except for PEBS sampling Skylake counting should work with older kernels.
 * On Broadwell, The CYCLE_ACTIVITY.* event has a too broad constraint, breaking measurements of multiple CYCLE_ACTIVITY.* events in the same group. This happens currently with -l2. Workaround is to use --no-group or apply [this patch](https://lkml.org/lkml/2015/9/14/673). Workaround in toplev under investigation.
+* The 4.3 Skylake code is missing support for the new FRONTEND MSR, so some sampling events for Frontend Issues will not work. Patches available [here](https://lkml.org/lkml/2015/9/9/559) and [here](https://lkml.org/lkml/2015/9/9/561).
 
 # Up to 4.1
 
