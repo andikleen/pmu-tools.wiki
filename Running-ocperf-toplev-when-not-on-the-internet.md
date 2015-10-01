@@ -16,6 +16,8 @@ On the target system run:
 Then run event-download.py GenuineIntel-... with the resulting string on a system connected to the
 internet and copy ~/.cache/pmu-events to the target system.
 
+- Alternatively you can also download all available event lists with event_download.py -a and then again copy ~/.cache/pmu-events to the target system.
+
 - When you run the tool as a different user you can copy ~/.cache/pmu-events to the home directory
 of the new user. For example to run with sudo you would need to copy it to root's home directory (normally /root).
 
@@ -26,3 +28,8 @@ of the new user. For example to run with sudo you would need to copy it to root'
         export UNCORE=...
 
 The last two settings are optional. Alternatively the names can be set to a CPU identifier (GenuineIntel-FAM-MODEL), this overrides the current CPU.
+
+Another way is to explicitly set up the cache directory. The events are stored in a pmu-events directory relative to it.
+
+        export XDG_CACHE_DIR=~/.cache
+
