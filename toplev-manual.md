@@ -101,7 +101,7 @@ such as context switches or interrupts.
 
 toplev runs on Linux and requires the perf tool to be installed. toplev also
 requires access to the PMU, which needs to be enabled when running in a VM. It needs a recent
-enough Linux kernel (see [kernel support](toplev kernel support) and perf tool. 
+enough Linux kernel (see [kernel support](toplev kernel support)) and the perf tool. 
 
 It supports Intel Core CPUs since Sandy Bridge (3rd generation Core) and derived
 Xeon CPUs. There is limited support for Atom based CPUs.
