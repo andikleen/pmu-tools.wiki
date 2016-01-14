@@ -23,13 +23,13 @@ These are the top level (Level 1) nodes, each representing a bottleneck. TopDown
 the percent each bottleneck limits the performance of the computation
 	
 *Frontend Bound* means the part of the core that fetches instructions is the bottleneck.
-Instructions either could not not be read fast enough, or it took to long to decode them.
+Instructions either could not not be read fast enough, or it took too long to decode them.
 
 ![frontend-backend](tl-fe-be.png)
 
 *Bad Speculation* needs a bit more context. A CPU core consists of a pipeline that
-that splits work into small stages, each working in a different cycle.  
-In practice the results coming out of the CPU are immediately reused for more computation. This means that
+that splits work into small stages, each working in a different clock cycle.  
+In practice most results coming out of the CPU are immediately reused for more computation. This means that
 results are actually fed back into the computation black box.
 
 ![CPU black box with results](tl-blackbox2.png)
@@ -47,7 +47,7 @@ it can execute any further, causing stalls in the pipeline if there
 are any delays. To avoid this problem modern CPUs use branch prediction
 and out of order execution to execute instructions speculatively ahead.
 
-This speculation can go wrong and work may need to be discarded. 
+This speculation can go wrong and work may need to be discarded, for example if the branch was mispredicted.
 TopDown captures that in the *Bad Speculation* node.
 
 ![pipeline](pipeline.png)
@@ -75,7 +75,7 @@ For more details please see the [full hierarchy](http://halobates.de/ivb-hierarc
 and the [TopDown papers](https://sites.google.com/site/analysismethods/yasin-pubs).
 The actual hierarchy can also vary by CPU type.
 
-In addition to hierarchical nodes TopDown also supports metrics.
+In addition to hierarchical nodes TopDown also supports metrics to measure additional information.
 These are not expressed in percent, but in other units. Often
 they are ratios. Supported metrics include standard metrics,
 like [Instructions-per-Cycle](http://en.wikipedia.org/wiki/Instructions_per_cycle) (IPC), but also many more exotic measurements.
@@ -85,14 +85,14 @@ like [Instructions-per-Cycle](http://en.wikipedia.org/wiki/Instructions_per_cycl
 toplev is a tool, part of [pmu-tools](http://github.com/andikleen/pmu-tools), that implements
 TopDown on top of [Linux perf](https://perf.wiki.kernel.org/index.php/Main_Page) for modern Intel CPUs.
 
-toplev identifies bottlenecks in executing CPU bound code. It makes no judgments
-on how efficient the algorithms in the workloads are. It also cannot identify
+toplev identifies bottlenecks in executing CPU bound code. It makes no judgements
+on how efficient the algorithms in the workload are. It also cannot identify
 the real bottleneck in code that is not bound by CPU (see below)
 
 In toplev the ```-lxxx''' option sets the maximum level to measure.
 
 Metrics are not collected by default in toplev,
-but need to be explicitely enabled with the --metrics option.
+but need to be explicitly enabled with the --metrics option.
 
 toplev also supports power measurements (with --power), and software metrics (with --sw),
 such as context switches or interrupts.
@@ -110,7 +110,7 @@ Toplev requires Internet access at least once to download the event lists
 for the current CPU (if you do not have Internet access please see [here](https://github.com/andikleen/pmu-tools/wiki/Running-ocperf-toplev-when-not-on-the-internet.md)
 In corporate networks this may require setting up a https proxy.
 
-pmu-tools is on a [rolling release](http://en.wikipedia.org/wiki/Rolling_release) model, so there are no releases per se.
+pmu-tools is on a [rolling release](http://en.wikipedia.org/wiki/Rolling_release) model, so there are no releases.
 Just check out the latest version:
 
 	# setup proxy as needed, e.g. export https_proxy=...
@@ -301,7 +301,7 @@ Level 1 (```-l1``) and no metrics enabled should run without multiplexing, as lo
 no other workload using the PMU is active and no bug workarounds are active.
 It is usually a good idea to start analyzing without multiplexing.
 
-Higher levels and metrics give additional information, but also adds multiplexing and thus can lead to more measurementg errors.
+Higher levels and metrics give additional information, but also adds multiplexing and thus can lead to more measurement errors.
 
 If the workload is very repeatable multiplexing can be turned off with ```--no-multiplex```.
 This will rerun the workload as many times as needed.
@@ -534,7 +534,18 @@ systematic skid.  Skid can also cause _shadow effects_ where some
 particular code is never sampled, even though it is a bottleneck.
 
 In summary this means that even if you sample code, the performance issue could be
-somewhere else. Often it is nearby or on the spot though.
+somewhere else. Often it is nearby or there though.
+
+# Plotting
+
+toplev supports plotting the output with ``--graph''. It can only plot one logical CPU thread at a time. The CPU can be set with the --graph-cpu option, for example ```--graph-cpu C0-T0''. 
+
+There is also an experimental ``tl-serve'' tool to plot in a web browser using dygraph, which supports 
+
+    toplev.py -x, -I 100 -o x.csv -v workload 
+    tl-serve.py x.csv
+
+Then connect a web browser to localhost:9001
 
 # Argument reference
 
