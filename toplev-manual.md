@@ -500,6 +500,12 @@ Then we can analyze it with standard toolkits, like R:
 	...
 	> data <- read.csv("tl-build-n.csv")
 
+# Column mode
+
+When a server system has many CPUs the standard display of their results one by one may be difficult to parse.
+For this case toplev supports a --column mode that outputs results for all CPUs on the same line.
+The --column mode is also supported for CSV output.
+
 # Sampling with toplev
 
 As mentioned earlier toplev is primarily a counting tool. But after a bottleneck has been
@@ -544,7 +550,7 @@ toplev supports plotting the output as a time series with ``--graph''. It can on
 
 The plotting is implemented with the tl-barplot.py tool, which can also be called directly to plot existing toplev output CSV files. This is useful when multiple CPUs should be plotted from the same measurement run
 
-
+![tl-barplot plot](grep.png)
 
 This example plots the two threads of the first core on a hyper threaded system:
 
@@ -566,6 +572,8 @@ Then it can be run to serve plots of toplev CSV files:
 Then connect a web browser to localhost:9001
 
 tl-serve supports refreshing the data file continuously when it runs in parallel to toplev, but there is currently no expiring of old data.
+
+![tl-serve plot](tl-serve.png)
 
 # Argument reference
 
