@@ -538,14 +538,34 @@ somewhere else. Often it is nearby or there though.
 
 # Plotting
 
-toplev supports plotting the output with ``--graph''. It can only plot one logical CPU thread at a time. The CPU can be set with the --graph-cpu option, for example ```--graph-cpu C0-T0''. 
+Plotting requires installing matplotlib first.
 
-There is also an experimental ``tl-serve'' tool to plot in a web browser using dygraph, which supports 
+toplev supports plotting the output as a time series with ``--graph''. It can only plot one logical CPU thread at a time. The CPU can be set with the --graph-cpu option, for example ```--graph-cpu C0-T0''. The graph title can be set with ``--title title''. When an output file is specified with ``-o file.png'' the graph is written as png to the output file, otherwise the plot is shown as a window.
 
-    toplev.py -x, -I 100 -o x.csv -v workload 
+The plotting is implemented with the tl-barplot.py tool, which can also be called directly to plot existing toplev output CSV files. This is useful when multiple CPUs should be plotted from the same measurement run
+
+
+
+This example plots the two threads of the first core on a hyper threaded system:
+
+    toplev.py -l3 -I 100 -x, -o x.csv workload
+    tl-barplot.py --graph-cpu C0-T0 -o workload-c0-t0.png
+    tl-barplot.py --graph-cpu C0-T1 -o workload-c0-t1.png
+
+There is also an experimental ``tl-serve'' tool to plot in a web browser using dygraph, which supports displaying multiple CPUs at the same time.
+
+tl-serve requires downloading dygraph once:
+
+    wget http://dygraphs.com/1.0.1/dygraph-combined.js
+
+Then it can be run to serve plots of toplev CSV files:
+
+    toplev.py -x, -I 100 -o x.csv -v workload &
     tl-serve.py x.csv
 
 Then connect a web browser to localhost:9001
+
+tl-serve supports refreshing the data file continuously when it runs in parallel to toplev, but there is currently no expiring of old data.
 
 # Argument reference
 
