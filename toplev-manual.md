@@ -567,7 +567,7 @@ An alternative is also to use --single-thread: if the workload is single threade
 
 ## tl-serve
 
-There is also an experimental ``tl-serve'' tool to plot in a web browser using dygraph, which supports displaying multiple CPUs at the same time.
+There is also an experimental ``tl-serve'' tool to plot in a web browser using dygraph, which supports displaying multiple CPUs at the same time and changing the plotting interactively.
 
 tl-serve requires downloading dygraph once:
 
