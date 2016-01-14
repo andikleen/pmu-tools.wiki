@@ -504,7 +504,8 @@ Then we can analyze it with standard toolkits, like R:
 
 When a server system has many CPUs the standard display of their results one by one may be difficult to parse.
 For this case toplev supports a --column mode that outputs results for all CPUs on the same line.
-The --column mode is also supported for CSV output.
+
+The --column mode is also supported for CSV output, which produces "normalized" output that is easier to process in many tools.
 
 # Sampling with toplev
 
@@ -557,6 +558,10 @@ This example plots the two threads of the first core on a hyper threaded system:
     toplev.py -l3 -I 100 -x, -o x.csv workload
     tl-barplot.py --cpu C0-T0 -o workload-c0-t0.png
     tl-barplot.py --cpu C0-T1 -o workload-c0-t1.png
+
+To analyze the plots it is useful to know on which CPUs the workload is running on. This can be ensured by setting the CPU affinity using taskset(1).
+
+An alternative is also to use --single-thread: if the workload is single threaded and the rest of the system is idle.
 
 ![tl-barplot plot](grep.png)
 
