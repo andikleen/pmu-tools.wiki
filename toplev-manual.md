@@ -544,6 +544,8 @@ somewhere else. Often it is nearby or there though.
 
 # Plotting
 
+## tl-barplot
+
 Plotting requires installing matplotlib first.
 
 toplev supports plotting the output as a time series with ``--graph''. It can only plot one logical CPU thread at a time. The CPU can be set with the --graph-cpu option, for example ```--graph-cpu C0-T0''. The graph title can be set with ``--title title''. When an output file is specified with ``-o file.png'' the graph is written as png to the output file, otherwise the plot is shown as a window.
@@ -557,6 +559,8 @@ This example plots the two threads of the first core on a hyper threaded system:
     toplev.py -l3 -I 100 -x, -o x.csv workload
     tl-barplot.py --graph-cpu C0-T0 -o workload-c0-t0.png
     tl-barplot.py --graph-cpu C0-T1 -o workload-c0-t1.png
+
+## tl-serve
 
 There is also an experimental ``tl-serve'' tool to plot in a web browser using dygraph, which supports displaying multiple CPUs at the same time.
 
