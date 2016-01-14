@@ -566,7 +566,7 @@ tl-serve requires downloading dygraph once:
 
 Then it can be run to serve plots of toplev CSV files:
 
-    toplev.py -x, -I 100 -o x.csv -v workload &
+    toplev.py -x, -I 100 -o x.csv workload &
     tl-serve.py x.csv
 
 Then connect a web browser to localhost:9001
