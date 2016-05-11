@@ -27,14 +27,14 @@ Instructions either could not not be read fast enough, or it took too long to de
 
 ![frontend-backend](tl-fe-be.png)
 
-*Bad Speculation* needs a bit more context. A CPU core consists of a pipeline that
+*Bad Speculation* needs a bit more context. A CPU core consists of a pipeline
 that splits work into small stages, each working in a different clock cycle.  
 In practice most results coming out of the CPU are immediately reused for more computation. This means that
 results are actually fed back into the computation black box.
 
 ![CPU black box with results](tl-blackbox2.png)
 
-This implies that that the next instructions would need to wait until
+This implies that the next instructions would need to wait until
 the previous instructions have finished, so that the result can be used.
 
 When we consider branches that are dependent on previously computed data 
