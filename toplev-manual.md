@@ -6,7 +6,7 @@ When improving the performance of a program it is important to know what the bot
 is. Programs can be bound on IO (the disk or the network), or they can be bound on
 the CPU or on other components, such as the GPU. 
 
-Most CPUs have a PMU (Performance Monitoring Unit). In fact they have multiples one, see [ucevent](https://github.com/andikleen/pmu-tools/tree/master/ucevent) for a tool to monitor other PMUs. This methodology is using the PMU in each core on modern Intel CPUs to measure core bottlenecks.
+Most CPUs have a PMU (Performance Monitoring Unit). In fact they have multiple ones, see [ucevent](https://github.com/andikleen/pmu-tools/tree/master/ucevent) for a tool to monitor other PMUs. This methodology is using the PMU in each core on modern Intel CPUs to measure core bottlenecks.
 
 On a high level we can think of a modern CPU core as a black box where instructions and data
 come in, and results come out.
