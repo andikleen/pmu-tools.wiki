@@ -17,20 +17,20 @@ Known issues are documented here.
 * On Broadwell, The CYCLE_ACTIVITY.* event has a too broad constraint, breaking measurements of multiple CYCLE_ACTIVITY.* events in the same group. This happens currently with -l2. Workaround is to use --no-group or apply [this patch](https://lkml.org/lkml/2015/9/14/673). Workaround in toplev under investigation.
 * The 4.3 Skylake code is missing support for the new FRONTEND MSR, so some sampling events for Frontend Issues will not work. Patches available [here](https://lkml.org/lkml/2015/9/9/559) and [here](https://lkml.org/lkml/2015/9/9/561).
 
-# Up to 4.1
+# Up to Linux 4.1
 
 * All previous issues have been fixed
 * SMT support on IvyBridge/Haswell uses exclusion between threads for some events, which may affect the measurement accuracy.
 
 
-# Issues affecting up to 3.19:
+# Issues affecting up to Linux 3.19:
 
 * On IvyBridge, some level 3 memory nodes are not supported because their events have been disabled in the kernel since 3.9. The current workaround is to revert the [guilty commit](https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/Documentation?id=741a698f420c34c458294a6accecfbad702a7c52)
 or apply this [simple patch](http://halobates.de/ivb-allow-mem-load-uops). Eventually this should be fixed with this [complicated patch kit](http://lkml.iu.edu/hypermail/linux/kernel/1406.0/02808.html). The patch kit is currently queued for 4.1.
 
 * On Haswell the level 3 memory nodes will not schedule correctly and may give not counted. Patch is currently [pending](http://lkml.iu.edu/hypermail/linux/kernel/1503.1/01086.html) for 4.1.
 
-# Issues independent of the kernel:
+# Issues independent of the Linux kernel:
 
 * toplev requires a reasonably recent perf tool. The perf tools is independent of the kernel and can be updated. You can use the PERF=... environment variable to point to the tool to use.
 The one in original 2.6.32 based RHEL6 is too old for example. If that is a problem get a recent kernel source and build the perf tool in tools/perf and use that binary:
@@ -60,9 +60,9 @@ the installed perf.
         cd tools/perf
         make
 
-This should be fixed in 4.1.
+This should be fixed in Linux 4.1.
 
-# Issues affecting older systems (before kernel 3.17)
+# Issues affecting older systems (before Linux 3.17)
 
 * On Haswell the False_Sharing and Contested accesses nodes may not be supported. In this case you need this [bug fix](https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/Documentation?id=36bbb2f2988a29cdc3f8e0c93478795934553454) or 3.17+
 
