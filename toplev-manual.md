@@ -454,6 +454,8 @@ or with [AVX2](http://en.wikipedia.org/wiki/Advanced_Vector_Extensions) enabled 
 	c1.c:9: note: step unknown.
 	c1.c:9: note: reduction: not commutative/associative: _29 = (long unsigned int) i_36;
 
+**Update**: As of gcc 5 gcc vectorizes this loop for AVX2.
+
 Instead we can try roguelazer's hand optimized inline assembler AVX2 version from the original [blog post](http://www.roguelazer.com/2015/02/beating-the-compiler/). This should reduce *Retiring*, because it will do up to 8 additions in each SIMD instruction. In addition it uses aggressive unrolling. The code unfortunately is not compatible with my gcc 4.8 (needs 4.9+ for full AVX2 support), so I am building it with LLVM clang 3.5.  Again the code speeds up dramatically, nearly an order of magnitude. Looking at the pipeline bottlenecks they have moved again.
 
 	% toplev.py -l3 --single-thread ./c-asm  numbers
@@ -540,8 +542,8 @@ In general only PEBS events (ending with
 systematic skid.  Skid can also cause _shadow effects_ where some
 particular code is never sampled, even though it is a bottleneck.
 
-In summary this means that even if you sample code, the performance issue could be
-somewhere else. Often it is nearby or there though.
+**In summary this means that even if you sample code, the performance issue could be
+somewhere else. Often it is nearby or there though.**
 
 # Plotting
 
@@ -583,6 +585,8 @@ Then connect a web browser to localhost:9001
 tl-serve supports refreshing the data file continuously when it runs in parallel to toplev, but there is currently no expiring of old data.
 
 ![tl-serve plot](tl-serve.png)
+
+**The plotting tools have various problems at the moment. Any contributions in this area would be appreciated.**
 
 # Argument reference
 
