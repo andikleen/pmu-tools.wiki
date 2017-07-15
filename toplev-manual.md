@@ -518,7 +518,7 @@ a particular node. ocperf is a perf wrapper that resolves Intel event names.
 	% ocperf.py record -e mem_load_uops_retired.l1_hit:pp workload
 	% perf report
 
-```perf report''' then shows a histogram of the hottest code and allows browsing the assembler (or source) when available.
+perf report then shows a histogram of the hottest code and allows browsing the assembler (or source) when available.
 
 With the ```--show-sample``` option ocperf can also directly generate a suitable
 command line to sample. With the ```--run-sample``` option it will also directly
