@@ -593,61 +593,91 @@ tl-serve supports refreshing the data file continuously when it runs in parallel
 Also available with ``toplev.py --help''
 
 	usage: toplev [options] perf-arguments
-
-	optional arguments:
-	  -h, --help            show this help message and exit
-	  --verbose, -v         Print all results even when below threshold
+	
+	General operation:
+	  --interval INTERVAL, -I INTERVAL
+	                        Measure every ms instead of only once
+	  --no-multiplex        Do not multiplex, but run the workload multiple times
+	                        as needed. Requires reproducible workloads.
+	  --single-thread, -S   Measure workload as single thread. Workload must run
+	                        single threaded. In SMT mode other thread must be
+	                        idle.
+	  --fast, -F            Skip sanity checks to optimize CPU consumption
+	
+	Measurement filtering:
 	  --kernel              Only measure kernel code
 	  --user                Only measure user code
-	  --print-group, -g     Print event group assignments
-	  --no-desc             Do not print event descriptions
-	  --csv CSV, -x CSV     Enable CSV mode with specified delimeter
-	  --interval INTERVAL, -I INTERVAL
-				Enable interval mode with ms interval
-	  --output OUTPUT, -o OUTPUT
-				Set output file
-	  --graph               Automatically graph interval output with tl-barplot.py
-	  --graph-cpu GRAPH_CPU
-				CPU to graph using --graph
-	  --title TITLE         Set title of graph
-	  --xkcd                Use xkcd plotting mode for graph
+	  --core CORE           Limit output to cores. Comma list of Sx-Cx-Tx. All
+	                        parts optional.
+	
+	Select events:
 	  --level LEVEL, -l LEVEL
-				Measure upto level N (max 5)
+	                        Measure upto level N (max 5)
 	  --metrics, -m         Print extra metrics
-	  --raw                 Print raw values
 	  --sw                  Measure perf Linux metrics
 	  --no-util             Do not measure CPU utilization
 	  --tsx                 Measure TSX metrics
 	  --all                 Measure everything available
 	  --frequency           Measure frequency
+	  --power               Display power metrics
+	  --nodes NODES         Include or exclude nodes (with + to add, - to remove,
+	                        comma separated list, wildcards allowed)
+	  --reduced             Use reduced server subset of nodes/metrics
+	  --metric-group METRIC_GROUP
+	                        Add (+) or remove (-) metric groups of metrics, comma
+	                        separated list.
+	  --list-metric-groups  List metric groups
+	
+	Workarounds:
 	  --no-group            Dont use groups
-	  --no-multiplex        Do not multiplex, but run the workload multiple times
-				as needed. Requires reproducible workloads.
+	  --force-events        Assume kernel supports all events. May give wrong
+	                        results.
+	  --ignore-errata       Do not disable events with errata
+	
+	Output:
+	  --no-desc             Do not print event descriptions
+	  --desc                Force event descriptions
+	  --verbose, -v         Print all results even when below threshold or
+	                        exceeding boundaries. Note this can result in bogus
+	                        values, as the TopDown methodology relies on
+	                        thresholds to correctly characterize workloads.
+	  --csv CSV, -x CSV     Enable CSV mode with specified delimeter
+	  --output OUTPUT, -o OUTPUT
+	                        Set output file
+	  --graph               Automatically graph interval output with tl-barplot.py
+	  --graph-cpu GRAPH_CPU
+	                        CPU to graph using --graph
+	  --title TITLE         Set title of graph
+	  --quiet               Avoid unnecessary status output
+	  --long-desc           Print long descriptions instead of abbreviated ones.
+	  --columns             Print CPU output in multiple columns
+	  --summary             Print summary at the end. Only useful with -I
+	
+	Additional information:
+	  --print-group, -g     Print event group assignments
+	  --raw                 Print raw values
+	  --valcsv VALCSV, -V VALCSV
+	                        Write raw counter values into CSV file
+	  --stats               Show statistics on what events counted
+	
+	Sampling:
 	  --show-sample         Show command line to rerun workload with sampling
 	  --run-sample          Automatically rerun workload with sampling
-	  --valcsv VALCSV, -V VALCSV
-				Write raw counter values into CSV file
-	  --stats               Show statistics on what events counted
-	  --power               Display power metrics
-	  --core CORE           Limit output to cores. Comma list of Sx-Cx-Tx. All
-				parts optional.
-	  --single-thread, -S   Measure workload as single thread. Workload must run
-				single threaded. In SMT mode other thread must be
-				idle.
-	  --long-desc           Print long descriptions instead of abbreviated ones.
-	  --force-events        Assume kernel supports all events. May give wrong
-				results.
-	  --columns             Print CPU output in multiple columns
-	  --nodes NODES         Include or exclude nodes (with + to add, ^ to remove,
-				comma separated list, wildcards allowed)
-	  --quiet               Avoid unnecessary status output
-
+	  --sample-args SAMPLE_ARGS
+	                        Extra rguments to pass to perf record for sampling.
+	                        Use + to specify -
+	  --sample-repeat SAMPLE_REPEAT
+	                        Repeat measurement and sampling N times. This
+	                        interleaves counting and sampling
+	  --sample-basename SAMPLE_BASENAME
+	                        Base name of sample perf.data files
+	
 	Other perf arguments allowed (see the perf documentation)
 	After -- perf arguments conflicting with toplev can be used.
 
-	Other CPUs can be forced with FORCECPU=name
-	This usually requires setting the correct event map with EVENTMAP=...
-	Valid CPU names: snb jkt ivb ivt hsw hsx slm bdw simple skl
+        Other CPUs can be forced with FORCECPU=name
+        This usually requires setting the correct event map with EVENTMAP=...
+        Valid CPU names: snb jkt ivb ivt hsw hsx slm bdw bdx simple skl knl
 
 # Common problems
 For problems downloading event files see
