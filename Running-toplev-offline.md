@@ -8,6 +8,7 @@ On target system (only needed once):
 Copy cpuinfo and topology to system running toplev.
 
 On toplev system:
+
     export CPUINFO=cpuinfo
     export TOPOLOGY=topology
 
