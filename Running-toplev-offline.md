@@ -2,14 +2,14 @@ When you cannot run toplev on the target system, it is possible to it separately
 
 On target system (only needed once):
 
-cat /proc/cpuinfo > cpuinfo
-find /sys > topology
+    cat /proc/cpuinfo > cpuinfo
+    find /sys > topology
 
 Copy cpuinfo and topology to system running toplev.
 
 On toplev system:
-export CPUINFO=cpuinfo
-export TOPOLOGY=topology
+    export CPUINFO=cpuinfo
+    export TOPOLOGY=topology
 
 Run toplev --print with the intended options.
 
