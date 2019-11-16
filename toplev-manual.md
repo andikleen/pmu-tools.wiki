@@ -413,7 +413,7 @@ measured with toplev:
 This version runs over 4 times faster than the Python version. The bottleneck
 has completely moved into the Backend. We can look at it more closely at Level 3:
 
-	% toplev.py -l1 --single-thread --force-events ./c1-unoptimized  numbers
+	% toplev.py -l3 --single-thread --force-events ./c1-unoptimized  numbers
 	BE      Backend_Bound:			  60.42%
 	BE/Mem  Backend_Bound.Memory_Bound:	     32.23%
 	BE/Mem  Backend_Bound.Memory_Bound.L1_Bound:    32.44%
