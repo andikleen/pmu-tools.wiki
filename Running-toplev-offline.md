@@ -11,9 +11,9 @@ On toplev system:
 
     toplev --force-topology topology --force-cpuinfo cpuinfo --gen-script <toplev options> > script
 
-<toplev options> should be the intended configuration, e.g. which level or additional metrics.
+<toplev options> should be the intended configuration, e.g. which level or additional metrics. It is probably a good idea to use -I 1000 or similar to get a time series measurement.
 
-Copy script to target system
+Copy script to target system and run on target:
 
     chmod +x script
     ./script sleep 1
@@ -30,5 +30,4 @@ Copy the output file back to the toplev system and run
  
     toplev.py <original toplev options> --import toplev_perf.csv --force-cpuinfo toplev_cpuinfo --force-topology toplev_topology
 
-The toplev options need to match the options used with the original --gen-script. There are some exceptions. For example it's possible to change the Output options, such as --global / --per-* / --columns / --summary and run it with the same --import input file. This is useful to slice a single measurements in multiple ways (e.g. per core, per socket, summary) 
-
+The toplev options need to match the options used with the original --gen-script. There are some exceptions. For example it's possible to change the Output options, such as --global / --per-* / --columns / --summary and run it with the same --import input file. This is useful to summarize a single measurement in multiple ways (e.g. per core, per socket, graph, global summary) 
