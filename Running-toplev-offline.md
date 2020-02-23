@@ -32,3 +32,7 @@ Copy the output file back to the toplev system and run
 
 The toplev options need to match the options used with the original --gen-script. There are some exceptions. For example it's possible to change the Output options, such as --global / --per-* / --columns / --summary and run it with the same --import input file. This is useful to summarize a single measurement in multiple ways (e.g. per core, per socket, graph, global summary). In such a case it's not necessarily needed to run a script, the data file can also be generated with --perf-output from toplev.
 
+    toplev -I 1000 --perf-output foo.csv <options>
+    toplev --import foo.csv <options> --summary --global        # generate global summary
+    toplev --import foo.csv <options> --summary --per-socket    # generate per socket summary
+    toplev --import foo.csv <options> --summary --per-core      # generate per core summary
