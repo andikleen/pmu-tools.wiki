@@ -30,4 +30,5 @@ Copy the output file back to the toplev system and run
  
     toplev.py <original toplev options> --import toplev_perf.csv --force-cpuinfo toplev_cpuinfo --force-topology toplev_topology
 
-The toplev options need to match the options used with the original --gen-script. There are some exceptions. For example it's possible to change the Output options, such as --global / --per-* / --columns / --summary and run it with the same --import input file. This is useful to summarize a single measurement in multiple ways (e.g. per core, per socket, graph, global summary) 
+The toplev options need to match the options used with the original --gen-script. There are some exceptions. For example it's possible to change the Output options, such as --global / --per-* / --columns / --summary and run it with the same --import input file. This is useful to summarize a single measurement in multiple ways (e.g. per core, per socket, graph, global summary). In such a case it's not necessarily needed to run a script, the data file can also be generated with --perf-output from toplev.
+
