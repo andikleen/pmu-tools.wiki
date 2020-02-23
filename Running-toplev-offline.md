@@ -22,7 +22,7 @@ This will measure the target system for 1s. Alternatively you can specify a comm
 
 The output will be toplev_perf.csv (and also toplev_topology / toplev_cpuinfo, but these are not needed again from the earlier step). The name of the output can be overriden using OUT.
 
-   OUT=mylog ./script myprogram
+    OUT=mylog ./script myprogram
 
 Then the output will be mylog_perf.csv
 
