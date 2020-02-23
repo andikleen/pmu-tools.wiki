@@ -11,7 +11,9 @@ On toplev system:
 
     toplev --force-topology topology --force-cpuinfo cpuinfo --gen-script <toplev options> > script
 
-<toplev options> should be the intended configuration, e.g. which level or additional metrics. It is probably a good idea to use -I 1000 or similar to get a time series measurement.
+<toplev options> should be the intended configuration, e.g. which level or additional metrics. 
+
+It is probably a good idea to use -I 1000 or similar to get a time series measurement (it can still be summarized with --summary later) When the target is a virtual machine --hypervisor will be likely needed. When the target doesn't allow running as root --single-threaded might be needed.
 
 Copy script to target system and run on target:
 
@@ -20,7 +22,7 @@ Copy script to target system and run on target:
 
 This will measure the target system for 1s. Alternatively you can specify a command to measure (not it will still measure globally), or nothing (measure until Ctrl-C). Likely this will require root, unless --single-thread was used.
 
-The output will be toplev_perf.csv (and also toplev_topology / toplev_cpuinfo, but these are not needed again from the earlier step). The name of the output can be overriden using OUT.
+The output will be toplev_perf.csv (and also toplev_topology / toplev_cpuinfo, but these are not needed again from the earlier step). The name of the output can be overridden using the OUT environment variable.
 
     OUT=mylog ./script myprogram
 
@@ -36,7 +38,9 @@ There are some exceptions. For example it's possible to change the Output option
 
 If the data is collected and processed on the same system, it's not necessarily needed to run a script: the data file can also be generated with --perf-output from toplev.
 
-    toplev -I 1000 --perf-output foo.csv <options>
+    toplev -I 1000 --perf-output foo.csv <options> <workload>   # measure once
+
     toplev --import foo.csv <options> --summary --global        # generate global summary
     toplev --import foo.csv <options> --summary --per-socket    # generate per socket summary
     toplev --import foo.csv <options> --summary --per-core      # generate per core summary
+    toplev --import foo.csv <options> --core 0 --per-core       # only look at core 0
