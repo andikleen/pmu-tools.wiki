@@ -13,6 +13,8 @@ On toplev system:
 
 <toplev options> should be the intended configuration, e.g. which level or additional metrics. 
 
+If you don't want to copy topology/cpuinfo in advance it can be enough to use --force-cpu, however this typically requires disabling the uncore events if the systems are different (--no-uncore) or use --no-check.
+
 It is probably a good idea to use -I 1000 or similar to get a time series measurement (it can still be summarized with --summary later) When the target is a virtual machine --hypervisor will be likely needed. When the target doesn't allow running as root --single-threaded might be needed.
 
 Copy script to target system and run on target:
@@ -44,3 +46,4 @@ If the data is collected and processed on the same system, it's not necessarily 
     toplev --import foo.csv <options> --summary --per-socket    # generate per socket summary
     toplev --import foo.csv <options> --summary --per-core      # generate per core summary
     toplev --import foo.csv <options> --core 0 --per-core       # only look at core 0
+
