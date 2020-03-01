@@ -17,6 +17,10 @@ If you don't want to copy topology/cpuinfo in advance it can be enough to use --
 
 It is probably a good idea to use -I 1000 or similar to get a time series measurement (it can still be summarized with --summary later) When the target is a virtual machine --hypervisor will be likely needed. When the target doesn't allow running as root --single-threaded might be needed.
 
+It may be needed to disable the NMI watchdog on the target, unless the script generation ran with FORCE_NMI_WATCHDOG=0
+
+    echo 0 > /proc/sys/kernel/nmi_watchdog
+
 Copy script to target system and run on target:
 
     chmod +x script
@@ -47,3 +51,5 @@ If the data is collected and processed on the same system, it's not necessarily 
     toplev --import foo.csv <options> --summary --per-core      # generate per core summary
     toplev --import foo.csv <options> --core 0 --per-core       # only look at core 0
 
+    # generate all outputs in CSV form with summary in foo.out-{core,socket,global,thread} 
+    toplev --import foo.csv <options> -x, --split-output -o foo.out --per-thread --per-core --per-socket --global --summary 
