@@ -53,3 +53,5 @@ If the data is collected and processed on the same system, it's not necessarily 
 
     # generate all outputs in CSV form with summary in foo.out-{core,socket,global,thread} 
     toplev --import foo.csv <options> -x, --split-output -o foo.out --per-thread --per-core --per-socket --global --summary 
+
+Sampling is currently not supported offline.
