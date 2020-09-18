@@ -13,7 +13,7 @@ On the target system run:
 
         printf "GenuineIntel-6-%X\n" $(awk '/model\s+:/ { print $3 ; exit } ' /proc/cpuinfo )
 
-Then run event-download.py GenuineIntel-... with the resulting string on a system connected to the
+Then run event_download.py GenuineIntel-... with the resulting string on a system connected to the
 internet and copy ~/.cache/pmu-events to the target system.
 
 - Alternatively you can also download all available event lists with event_download.py -a and then again copy ~/.cache/pmu-events to the target system.
