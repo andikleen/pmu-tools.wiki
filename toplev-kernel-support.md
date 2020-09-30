@@ -7,6 +7,11 @@ with the --force-events option (but that may lead to wrong results).  The disabl
 
 Known issues are documented here.
 
+# Ice lake support
+
+Icelake support needs at least v5.2. On kernels before that there will be likely mismeasurements. 
+Fixed metrics support is expected to be supported in v5.10, however toplev works without that with more multiplexing.
+
 # Up to 4.6
 
 * 4.6 adds Skylake server support. This is only needed for sampling.
