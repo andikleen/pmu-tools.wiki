@@ -1,17 +1,30 @@
 # toplev tunables
 
-toplev has some internal tunables to tune the group scheduler. These can be overridden with the (undocumented) --tune option.
+toplev has some internal tunables to tune the group scheduler and some other options. These can be overridden with the (undocumented) --tune option.
 
 Normal operation should not need to change any of this, but it can be useful to get different grouping for special purposes.
 
+Change with --tune 'var = Value'
+
 ## --tune 'any_merge = False'
 
-Disable merging of unrelated groups. In theory it's better to have smaller groups that could run in parallel with other users to increase the time share of specific groups. However the Linux perf scheduler isn't very good at dynamically figuring out those cases, so larger groups give it less trouble.
+Disable merging of unrelated groups. Default True. In theory it's better to have smaller groups that could run in parallel with other users to increase the time share of specific groups. However the Linux perf scheduler isn't very good at dynamically figuring out those cases, so larger groups give it less trouble.
 
 ## --tune 'run_l1_parallel = True'
 
 One Icelake+ with the fixed counter metrics avoid any conflicts between the fixed metrics group and other groups. This requires using an extra generic counter to get 'slots' in the other groups. In theory this should allow running the fixed metrics group in parallel with everything else, but right now the perf scheduler doesn't do this unfortunately.
 
+## --tune 'BOTTLENECK_LEVEL_INC'
+
+Default 1. How many levels to extend suggestions or automatic drill down on each step.
+
+## --tune 'SIB_THRESH = 0.0x'
+
+Default 0.05. If siblings are within this threshold they are considered ambiguous for the bottleneck detection.
+
+## --tune 'distribute_uncore = True'
+
+Default False, True with --no-multiplex. Interleave uncore events between all groups instead of clustering them near their native position.
 
 # Environment variables to override (mainly for testing):
 ## FORCECPU=cpu     
