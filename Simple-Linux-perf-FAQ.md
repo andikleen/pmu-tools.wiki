@@ -7,7 +7,16 @@ Debian and Debian derived distributions use a very broken setup where a shell wr
 
 (I think they added it because some ancient perf version had a backwards compatibility bug, which was fixed but instead of backporting the fix they added this broken setup, which now breaks kernel updates all the time. Unfortunately all the derivatives inherited this brain damage too)
 
-The wrapper isn't needed at all. The perf tool is generally forward and backwards compatible with different kernel versions. I recommend either building a new perf tool out of the kernel tree with "make -C tools/perf" [note this typically requires installing some extra packages, otherwise the resulting perf will not support ELF symbols or interactive browsing, see the make output] and replacing /usr/bin/perf with that. Or alternatively you can copy the newest perf out of /usr/lib/linux-tools/<newest kernel version>/perf over /usr/bin/perf.
+The wrapper isn't needed at all. The perf tool is generally forward and backwards compatible with different kernel versions. 
+
+Solutions:
+
+1. Copy the newest perf out of /usr/lib/linux-tools/newest kernel version/perf over /usr/bin/perf.
+
+
+2. Build a new perf tool from [[Linux perf](https://mirrors.edge.kernel.org/pub/linux/kernel/tools/perf/)] (or tools/perf in a kernel tree) and replace /usr/bin/perf with that.
+
+This typically requires installing some extra development packages, otherwise the resulting perf will not support ELF symbols or interactive browsing, see the make output. However pmu-tools in counting mode normally works fine even with a bare boned perf without these packages. The extra support is normally only needed if you want to sample.
 
 [missing-minus-a](#minus-a)
 ## I run "perf stat -e events sleep 1" but get too low numbers? 
