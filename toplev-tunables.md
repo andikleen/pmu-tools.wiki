@@ -26,6 +26,10 @@ Default 0.05. If siblings are within this threshold they are considered ambiguou
 
 Default False, True with --no-multiplex. Interleave uncore events between all groups instead of clustering them near their native position.
 
+## --tune 'metrics_one_group = False'
+
+Default True. Force metrics events into their own group.
+
 # Environment variables to override (mainly for testing):
 ## FORCECPU=cpu     
 Force CPU type (e.g. skl). Also --force-cpu
