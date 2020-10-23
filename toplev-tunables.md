@@ -47,3 +47,6 @@ Force NMI watchdog mode
 Force kernel version (e.g. 5.0)
 ## FORCEMETRICS=1    
 Force fixed metrics and slots
+## REDUCED_COUNTERS=n
+Reduce generic counters by n. Used for testing the TSX reduced counters mode on SKX.
+
