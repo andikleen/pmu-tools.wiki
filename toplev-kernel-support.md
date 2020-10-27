@@ -7,6 +7,10 @@ with the --force-events option (but that may lead to wrong results).  The disabl
 
 Known issues are documented here.
 
+# perf stat record
+
+Using --script-record with toplev requires perf 5.11+. No kernel support needed.
+
 # Ice lake support
 
 Icelake support needs at least v5.2. On kernels before that there will be likely mismeasurements. 
