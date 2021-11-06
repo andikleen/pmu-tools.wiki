@@ -551,7 +551,7 @@ somewhere else. Often it is nearby or there though.**
 
 Plotting requires installing matplotlib first.
 
-toplev supports plotting the output as a time series with ``--graph''. It can only plot one logical CPU thread at a time. The CPU can be set with the --graph-cpu option, for example ```--graph-cpu C0-T0''. The graph title can be set with ``--title title''. When an output file is specified with ``-o file.png'' the graph is written as png to the output file, otherwise the plot is shown as a window.
+toplev supports plotting the output as a time series with `--graph `. It can only plot one logical CPU thread at a time. The CPU can be set with the --graph-cpu option, for example `--graph-cpu C0-T0`. The graph title can be set with `--title title`. When an output file is specified with `-o file.png` the graph is written as png to the output file, otherwise the plot is shown as a window.
 
 The plotting is implemented with the tl-barplot.py tool, which can also be called directly to plot existing toplev output CSV files. This is useful when multiple CPUs should be plotted from the same measurement run.
 
@@ -569,7 +569,7 @@ An alternative is also to use --single-thread: if the workload is single threade
 
 ## tl-serve
 
-There is also an experimental ``tl-serve'' tool to plot in a web browser using dygraph, which supports displaying multiple CPUs at the same time and changing the plotting interactively.
+There is also an experimental `tl-serve` tool to plot in a web browser using dygraph, which supports displaying multiple CPUs at the same time and changing the plotting interactively.
 
 tl-serve requires downloading dygraph once:
 
@@ -590,7 +590,7 @@ tl-serve supports refreshing the data file continuously when it runs in parallel
 
 # Argument reference
 
-Also available with ``toplev.py --help''
+Also available with `toplev.py --help`
 
 	usage: toplev [options] perf-arguments
 	
@@ -696,7 +696,7 @@ Finally if the results are not as expected please see
 # Acknowledgments
 
 toplev / pmu-tools is written by Andi Kleen.
-The TopDown methology is developed by Ahmad Yasin. Oliver Frommel helped with the manual.
+The TopDown / TMA methodology is developed by Ahmad Yasin. Oliver Frommel helped with the manual.
 Thanks to everyone who reported bugs and submitted patches.
 
 
