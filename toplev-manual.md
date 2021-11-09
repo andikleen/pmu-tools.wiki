@@ -592,171 +592,171 @@ tl-serve supports refreshing the data file continuously when it runs in parallel
 
 Also available with `toplev.py --help`
 
-  General operation:
-  --interval INTERVAL, -I INTERVAL
-                        Measure every ms instead of only once
-  --no-multiplex        Do not multiplex, but run the workload multiple times
-                        as needed. Requires reproducible workloads.
-  --single-thread, -S   Measure workload as single thread. Workload must run
-                        single threaded. In SMT mode other thread must be
-                        idle.
-  --fast, -F            Skip sanity checks to optimize CPU consumption
-  --import IMPORT_      Import specified perf stat output file instead of
-                        running perf. Must be for same cpu, same arguments,
-                        same /proc/cpuinfo, same topology, unless overriden
-  --subset SUBSET       Process only a subset of the input file with --import.
-                        Valid syntax: a-b. Process from seek offset a to b. b
-                        is optional. x/n% process x'th n percent slice. Starts
-                        counting at 0. Add - to process to end of input.
-                        sample:n% Sample each time stamp in input with n%
-                        (0-100%) probability. toplev will automatically round
-                        to the next time stamp boundary.
-  --parallel            Run toplev --import in parallel in N processes, or the
-                        system's number of CPUs if 0 is specified
-  --pjobs PJOBS         Number of threads to run with parallel. Default is
-                        number of CPUs.
-  --gen-script          Generate script to collect perfmon information for
-                        --import later
-  --script-record       Use perf stat record in script for faster recording or
-                        import generated perf.data (requires new perf)
-  --drilldown           Automatically rerun to get more details on bottleneck
-  --show-cpu            Print current CPU type and exit
+       General operation:
+       --interval INTERVAL, -I INTERVAL
+                            Measure every ms instead of only once
+       --no-multiplex        Do not multiplex, but run the workload multiple times
+                             as needed. Requires reproducible workloads.
+       --single-thread, -S   Measure workload as single thread. Workload must run
+                             single threaded. In SMT mode other thread must be
+                             idle.
+       --fast, -F            Skip sanity checks to optimize CPU consumption
+       --import IMPORT_      Import specified perf stat output file instead of
+                             running perf. Must be for same cpu, same arguments,
+                             same /proc/cpuinfo, same topology, unless overriden
+       --subset SUBSET       Process only a subset of the input file with --import.
+                             Valid syntax: a-b. Process from seek offset a to b. b
+                             is optional. x/n% process x'th n percent slice. Starts
+                             counting at 0. Add - to process to end of input.
+                             sample:n% Sample each time stamp in input with n%
+                             (0-100%) probability. toplev will automatically round
+                             to the next time stamp boundary.
+       --parallel            Run toplev --import in parallel in N processes, or the
+                             system's number of CPUs if 0 is specified
+       --pjobs PJOBS         Number of threads to run with parallel. Default is
+                             number of CPUs.
+       --gen-script          Generate script to collect perfmon information for
+                             --import later
+       --script-record       Use perf stat record in script for faster recording or
+                             import generated perf.data (requires new perf)
+       --drilldown           Automatically rerun to get more details on bottleneck
+       --show-cpu            Print current CPU type and exit
 
-  Select events:
-  --level LEVEL, -l LEVEL
-                        Measure upto level N (max 6)
-  --metrics, -m         Print extra metrics
-  --sw                  Measure perf Linux metrics
-  --no-util             Do not measure CPU utilization
-  --tsx                 Measure TSX metrics
-  --all                 Measure everything available
-  --frequency           Measure frequency
-  --power               Display power metrics
-  --nodes NODES         Include or exclude nodes (with + to add, -|^ to
-                        remove, comma separated list, wildcards allowed, add *
-                        to include all children/siblings, add /level to
-                        specify highest level node to match, add ^ to match
-                        related siblings and metrics, start with ! to only
-                        include specified nodes)
-  --reduced             Use reduced server subset of nodes/metrics
-  --metric-group METRIC_GROUP
-                        Add (+) or remove (-|^) metric groups of metrics,
-                        comma separated list from --list-metric-groups.
-  --pinned              Run topdown metrics (on ICL+) pinned
-  --exclusive           Use exclusive groups. Requires new kernel and new perf
-  --thread              Enable per thread SMT measurements for pre-ICL, at the
-                        cost of more multiplexing.
+      Select events:
+       --level LEVEL, -l LEVEL
+                             Measure upto level N (max 6)
+       --metrics, -m         Print extra metrics
+       --sw                       Measure perf Linux metrics
+       --no-util             Do not measure CPU utilization
+       --tsx                 Measure TSX metrics
+       --all                 Measure everything available
+       --frequency           Measure frequency
+       --power               Display power metrics
+       --nodes NODES         Include or exclude nodes (with + to add, -|^ to
+                             remove, comma separated list, wildcards allowed, add *
+                             to include all children/siblings, add /level to
+                             specify highest level node to match, add ^ to match
+                             related siblings and metrics, start with ! to only
+                             include specified nodes)
+       --reduced             Use reduced server subset of nodes/metrics
+       --metric-group METRIC_GROUP
+                             Add (+) or remove (-|^) metric groups of metrics,
+                             comma separated list from --list-metric-groups.
+       --pinned              Run topdown metrics (on ICL+) pinned
+       --exclusive           Use exclusive groups. Requires new kernel and new perf
+       --thread              Enable per thread SMT measurements for pre-ICL, at the
+                             cost of more multiplexing.
 
-  Measurement filtering:
-  --kernel              Only measure kernel code
-  --user                Only measure user code
-  --core CORE           Limit output to cores. Comma list of Sx-Cx-Tx. All
-                        parts optional.
-  --no-aggr, -A         Measure every CPU
-  --cputype {atom,core}
-                        Limit to hybrid cpu type (atom or core)
+      Measurement filtering:
+       --kernel              Only measure kernel code
+       --user                Only measure user code
+       --core CORE           Limit output to cores. Comma list of Sx-Cx-Tx. All
+                             parts optional.
+       --no-aggr, -A         Measure every CPU
+       --cputype {atom,core}
+                             Limit to hybrid cpu type (atom or core)
 
-  Query nodes:
-  --list-metrics        List all metrics. Can be followed by prefixes to
-                        limit, ^ for full match
-  --list-nodes          List all nodes. Can be followed by prefixes to limit,
-                        ^ for full match
-  --list-metric-groups  List metric groups.
-  --list-all            List every supported node/metric/metricgroup. Can be
-                        followed by prefixes to limit, ^ for full match.
-  --describe            Print full descriptions for listed node prefixes. Add
-                        ^ to require full match.
+      Query nodes:
+       --list-metrics        List all metrics. Can be followed by prefixes to
+                             limit, ^ for full match
+       --list-nodes          List all nodes. Can be followed by prefixes to limit,
+                             ^ for full match
+       --list-metric-groups  List metric groups.
+       --list-all            List every supported node/metric/metricgroup. Can be
+                             followed by prefixes to limit, ^ for full match.
+       --describe            Print full descriptions for listed node prefixes. Add
+                             ^ to require full match.
 
-  Workarounds:
-  --no-group            Dont use groups
-  --force-events        Assume kernel supports all events. May give wrong
-                        results.
-  --ignore-errata       Do not disable events with errata
-  --handle-errata       Disable events with errata
+      Workarounds:
+       --no-group            Dont use groups
+       --force-events        Assume kernel supports all events. May give wrong
+                             results.
+       --ignore-errata       Do not disable events with errata
+       --handle-errata       Disable events with errata
 
-  Output:
-  --per-core            Aggregate output per core
-  --per-socket          Aggregate output per socket
-  --per-thread          Aggregate output per CPU thread
-  --global              Aggregate output for all CPUs
-  --no-desc             Do not print event descriptions
-  --desc                Force event descriptions
-  --verbose, -v         Print all results even when below threshold or
-                        exceeding boundaries. Note this can result in bogus
-                        values, as the TopDown methodology relies on
-                        thresholds to correctly characterize workloads. Values
-                        not crossing threshold are marked with <.
-  --csv CSV, -x CSV     Enable CSV mode with specified delimeter
-  --output OUTPUT, -o OUTPUT
-                        Set output file
-  --split-output        Generate multiple output files, one for each specified
-                        aggregation option (with -o)
-  --graph               Automatically graph interval output with tl-barplot.py
-  --graph-cpu GRAPH_CPU
-                        CPU to graph using --graph
-  --title TITLE         Set title of graph
-  --quiet               Avoid unnecessary status output
-  --long-desc           Print long descriptions instead of abbreviated ones.
-  --columns             Print CPU output in multiple columns for each node
-  --json                Print output in JSON format for Chrome about://tracing
-  --summary             Print summary at the end. Only useful with -I
-  --no-area             Hide area column
-  --perf-output PERF_OUTPUT
-                        Save perf stat output in specified file
-  --perf-summary PERF_SUMMARY
-                        Save summarized perf stat output in specified file
-  --perf                Print perf command line
-  --print               Only print perf command line. Don't run
-  --idle-threshold IDLE_THRESHOLD
-                        Hide idle CPUs (default <5% of busiest if not CSV,
-                        specify percent)
-  --no-output           Don't print computed output. Does not affect
-                        --summary.
-  --no-mux              Don't print mux statistics
-  --abbrev              Abbreviate node names in output
+      Output:
+       --per-core            Aggregate output per core
+       --per-socket          Aggregate output per socket
+       --per-thread          Aggregate output per CPU thread
+       --global              Aggregate output for all CPUs
+       --no-desc             Do not print event descriptions
+       --desc                Force event descriptions
+       --verbose, -v         Print all results even when below threshold or
+                             exceeding boundaries. Note this can result in bogus
+                             values, as the TopDown methodology relies on
+                             thresholds to correctly characterize workloads. Values
+                             not crossing threshold are marked with <.
+       --csv CSV, -x CSV     Enable CSV mode with specified delimeter
+       --output OUTPUT, -o OUTPUT
+                             Set output file
+       --split-output        Generate multiple output files, one for each specified
+                             aggregation option (with -o)
+       --graph               Automatically graph interval output with tl-barplot.py
+       --graph-cpu GRAPH_CPU
+                             CPU to graph using --graph
+       --title TITLE         Set title of graph
+       --quiet               Avoid unnecessary status output
+       --long-desc           Print long descriptions instead of abbreviated ones.
+       --columns             Print CPU output in multiple columns for each node
+       --json                Print output in JSON format for Chrome about://tracing
+       --summary             Print summary at the end. Only useful with -I
+       --no-area             Hide area column
+       --perf-output PERF_OUTPUT
+                             Save perf stat output in specified file
+       --perf-summary PERF_SUMMARY
+                            Save summarized perf stat output in specified file
+       --perf                Print perf command line
+       --print               Only print perf command line. Don't run
+       --idle-threshold IDLE_THRESHOLD
+                             Hide idle CPUs (default <5% of busiest if not CSV,
+                             specify percent)
+       --no-output           Don't print computed output. Does not affect
+                             --summary.
+       --no-mux              Don't print mux statistics
+       --abbrev              Abbreviate node names in output
 
-  Environment:
-  --force-cpu {snb,jkt,ivb,ivt,hsw,hsx,slm,bdw,bdx,simple,skl,knl,skx,clx,icl,tgl,icx}
-                        Force CPU type
-  --force-topology findsysoutput
-                        Use specified topology file (find /sys/devices)
-  --force-cpuinfo cpuinfo
-                        Use specified cpuinfo file (/proc/cpuinfo)
-  --force-hypervisor    Assume running under hypervisor (no uncore, no
-                        offcore, no PEBS)
-  --no-uncore           Disable uncore events
-  --no-check            Do not check that PMU units exist
+      Environment:
+        --force-cpu {snb,jkt,ivb,ivt,hsw,hsx,slm,bdw,bdx,simple,skl,knl,skx,clx,icl,tgl,icx}
+                            Force CPU type
+        --force-topology findsysoutput
+                            Use specified topology file (find /sys/devices)
+        --force-cpuinfo cpuinfo
+                            Use specified cpuinfo file (/proc/cpuinfo)
+        --force-hypervisor    Assume running under hypervisor (no uncore, no
+                             offcore, no PEBS)
+        --no-uncore           Disable uncore events
+        --no-check            Do not check that PMU units exist
 
-  Additional information:
-  --print-group, -g     Print event group assignments
-  --raw                 Print raw values
-  --valcsv VALCSV, -V VALCSV
-                        Write raw counter values into CSV file
-  --stats               Show statistics on what events counted
+      Additional information:
+       --print-group, -g     Print event group assignments
+       --raw                 Print raw values
+       --valcsv VALCSV, -V VALCSV
+                             Write raw counter values into CSV file
+       --stats               Show statistics on what events counted
 
-  xlsx output:
-  --xlsx XLSX           Generate xlsx spreadsheet output with data for
-                        socket/global/thread/core/summary/raw views with 1s
-                        interval. Add --single-thread to only get program
-                        output.
-  --xnormalize          Add extra sheets with normalized data in xlsx files
-  --xchart              Chart data in xlsx files
-  --keep                Keep temporary files
+      xlsx output:
+       --xlsx XLSX           Generate xlsx spreadsheet output with data for
+                             socket/global/thread/core/summary/raw views with 1s
+                             interval. Add --single-thread to only get program
+                             output.
+      --xnormalize          Add extra sheets with normalized data in xlsx files
+      --xchart              Chart data in xlsx files
+      --keep                Keep temporary files
 
-  Sampling:
-  --show-sample         Show command line to rerun workload with sampling
-  --run-sample          Automatically rerun workload with sampling
-  --sample-args SAMPLE_ARGS
-                        Extra arguments to pass to perf record for sampling.
-                        Use + to specify -
-  --sample-repeat SAMPLE_REPEAT
-                        Repeat measurement and sampling N times. This
-                        interleaves counting and sampling. Useful for
-                        background collection with -a sleep X.
-  --sample-basename SAMPLE_BASENAME
-                        Base name of sample perf.data files
+      Sampling:
+       --show-sample         Show command line to rerun workload with sampling
+       --run-sample          Automatically rerun workload with sampling
+       --sample-args SAMPLE_ARGS
+                             Extra arguments to pass to perf record for sampling.
+                             Use + to specify -
+       --sample-repeat SAMPLE_REPEAT
+                             Repeat measurement and sampling N times. This
+                             interleaves counting and sampling. Useful for
+                             background collection with -a sleep X.
+       --sample-basename SAMPLE_BASENAME
+                             Base name of sample perf.data files
 
-  Other perf arguments allowed (see the perf documentation)
+      Other perf arguments allowed (see the perf documentation)
   After -- perf arguments conflicting with toplev can be used.
 
 # Common problems
