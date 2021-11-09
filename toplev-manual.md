@@ -588,6 +588,18 @@ tl-serve supports refreshing the data file continuously when it runs in parallel
 
 **The plotting tools have various problems at the moment. Any contributions in this area would be appreciated.**
 
+# Excel output
+
+toplev can generate an XLSX Excel file with the --xlsx FILE.xlsx argument. It will automatically measure the whole system and present the data in different aggregations (per thread, per core, per socket if applicable). With --xchart it will also automatically add plots. With --xnormalize it will add additional sheets with normalized data.
+
+        $ toplev -l3 --metrics --xlsx file.xlsx --xchart --xnormalize ./workloads/CLANG10s
+        $ gnumeric file.xlsx
+
+![toplev xlsx](toplev-xlsx1.jpg)
+![toplev xlsx chart](toplev-xlsx-chart.jpg)
+
+On Linux I recommend using gnumeric as viewer, it is much faster opening the files than OpenOffice. On Windows Excel works of course, as well as Google Office.
+
 # Argument reference
 
 Also available with `toplev.py --help`
