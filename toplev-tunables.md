@@ -30,6 +30,10 @@ Default False, True with --no-multiplex. Interleave uncore events between all gr
 
 Default True. Force metrics events into their own group.
 
+## -- tune 'LIMIT4_MAX_EVENTS = N'
+
+Default: 3 Maximum number of limited to counter 0-3 events per group. Normally this should be 4, but 3 is safer due to the nmi watchdog or kernel issues. 4 might reduce multiplexing.
+
 # Environment variables to override (mainly for testing):
 ## FORCECPU=cpu     
 Force CPU type (e.g. skl). Also --force-cpu
