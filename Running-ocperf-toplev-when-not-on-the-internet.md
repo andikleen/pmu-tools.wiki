@@ -8,15 +8,7 @@ ocperf, and in extension toplev and other tools relying on it, do not contain ow
 
         export https_proxy=https://proxyname...
 
-- When the system cannot connect at all, you can download the event lists on another system.
-On the target system run:
-
-        printf "GenuineIntel-6-%X\n" $(awk '/model\s+:/ { print $3 ; exit } ' /proc/cpuinfo )
-
-Then run event_download.py GenuineIntel-... with the resulting string on a system connected to the
-internet and copy ~/.cache/pmu-events to the target system.
-
-- Alternatively you can also download all available event lists with event_download.py -a and then again copy ~/.cache/pmu-events to the target system.
+- You can also download all available event lists with event_download.py -a and then again copy ~/.cache/pmu-events to the target system. If disk space is a concern it is sufficient to only copy the files for the target system's model number.
 
 - When you run the tool as a different user you can copy ~/.cache/pmu-events to the home directory
 of the new user. For example to run with sudo you would need to copy it to root's home directory (normally /root).
