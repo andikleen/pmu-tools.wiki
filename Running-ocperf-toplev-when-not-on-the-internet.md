@@ -10,6 +10,16 @@ ocperf, and in extension toplev and other tools relying on it, do not contain ow
 
 - You can also download all available event lists with event_download.py -a and then again copy ~/.cache/pmu-events to the target system. If disk space is a concern it is sufficient to only copy the files for the target system's model number.
 
+- An alternative is to clone the event files from github:
+
+      git clone https://github.com/intel/perfmon
+
+and set the PERFMONDIR file to the cloned directory
+
+      export PERFMONDIR=/path/to/perfmon
+     
+All downloads will be resolved locally from that directory. For example could run event_download -a to download the cache directory of event files, or run toplev this way.
+
 - When you run the tool as a different user you can copy ~/.cache/pmu-events to the home directory
 of the new user. For example to run with sudo you would need to copy it to root's home directory (normally /root).
 
