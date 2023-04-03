@@ -25,3 +25,8 @@ Add -a. Perf defaults to only measuring the specified process, so you only measu
 [tmp-symbols](#jit)
 ## I see "perf-....map" or [JIT] tid-... in perf report output
 perf requires a special agent to resolve symbols in JITed code, such as in Java or JavaScript or similar VMs, code. For OpenJDK the perf source contains an suitable agent. In general the agent needs to be enabled in the JIT with suitable options, which then enables the JIT to write special symbol tables for perf to tmp.
+
+[perf-new-cpu](#perf-new-cpu)
+## I want to measure a new CPU's events with perf stat/record and don't see them in "perf list"
+Likely your perf version is too old. You can get a new version from [[Linux perf](https://mirrors.edge.kernel.org/pub/linux/kernel/tools/perf/)] (or tools/perf in a kernel tree), or alternatively use the ocperf wrapper in pmu-tools. Note that some events may also need a kernel update.
+
