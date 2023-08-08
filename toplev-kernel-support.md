@@ -7,7 +7,7 @@ with the --force-events option (but that may lead to wrong results).  The disabl
 
 Known issues are documented here.
 
-# Perf reordering 
+# Perf tool broken with 6.3 
 
 The perf tool around 6.3 reorders events, which leads to "WARNING: events were regrouped" and "input corruption" errors. In some cases it can be made to work with --tune "KEEP_UNREF = False", but not all. Currently this needs a older or newer perf tool to avoid.
 
