@@ -2,14 +2,14 @@
 
 toplev uses many events and is quite demanding on the kernel PMU code, so it may need kernel updates or bug work arounds to fix issues in the perf driver. The only way to update the perf driver is to update the kernel. 
 
-toplev automatically disables events that appear to not be properly supported by the current kernel. This can be overriden
+toplev automatically disables events that appear to not be properly supported by the current kernel. This can be overridden
 with the --force-events option (but that may lead to wrong results).  The disabling heuristic looks at the kernel version and does not handle kernel patch backports.
 
 Known issues are documented here.
 
-# Perf tool broken with 6.3 
+# Perf tool broken with 6.3 and 6.4
 
-The perf tool around 6.3 reorders events, which leads to "WARNING: events were regrouped" and "input corruption" errors. In some cases it can be made to work with --tune "KEEP_UNREF = False", but not all. Currently this needs a older or newer perf tool to avoid.
+The perf tool between 6.3 and 6.4 reorders events, which leads to "WARNING: events were regrouped" and "input corruption" errors. In some cases it can be made to work with --tune "KEEP_UNREF = False", but not all. Currently this needs a older (6.2 or older) or newer perf tool (6.5+) to avoid. Perf tools can be downloaded from https://mirrors.edge.kernel.org/pub/linux/kernel/tools/perf/
 
 # perf stat record
 
