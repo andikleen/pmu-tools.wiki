@@ -16,7 +16,7 @@ ocperf, and in extension toplev and other tools relying on it, do not contain ow
 
 and set the PERFMONDIR file to the cloned directory
 
-      export PERFMONDIR=/path/to/perfmon
+      export PERFMONDIR=file:///path/to/perfmon
      
 All downloads will be resolved locally from that directory. For example could run event_download -a to download the cache directory of event files, or run toplev this way.
 
@@ -33,5 +33,5 @@ The last two settings are optional. Alternatively the names can be set to a CPU 
 
 Another way is to explicitly set up the cache directory. The events are stored in a pmu-events directory relative to it.
 
-        export XDG_CACHE_DIR=~/.cache
+        export XDG_CACHE_HOME=~/.cache
 
