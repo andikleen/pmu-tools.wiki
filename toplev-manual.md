@@ -128,14 +128,14 @@ this requires running as root. In this case you may need to run toplev with sudo
 or as a root user. An alternative is to configure perf to allow full access for
 non root:
 
-	% sudo sysctl -p 'kernel.perf_event_paranoid=-1'
+	% sudo sysctl -w 'kernel.perf_event_paranoid=-1'
 
 or add the line to ```/etc/sysctl.conf```.  Note that this mode is not secure,
 it allows everyone on the system to measure all code running on it.
 
 toplev also requires disabling the NMI watchdog. Use
 
-	% sudo sysctl -p 'kernel.nmi_watchdog=0'
+	% sudo sysctl -w 'kernel.nmi_watchdog=0'
 
 or also add the line to ```/etc/sysctl.conf```
 
