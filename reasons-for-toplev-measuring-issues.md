@@ -36,7 +36,7 @@ Some workarounds for multiplexing issues:
 
 - Measuring the initialization phase can often lead to problems because it tends to be short and very different from the rest of the program. Consider skipping it with --initial-delay.
 
-- You can play around with the setting in /sys/devices/cpu/perf_event_mux_interval_ms (note set it to 0 again when you're finished). WARNING: This will impact the power consumption and Turbo behavior of the system and should only be done if absolutely needed. I would be interested in feedback if different multiplexing intervals fix issues.
+- You can play around with the setting in /sys/bus/event_source/devices/cpu/perf_event_mux_interval_ms (note set it to 0 again when you're finished). WARNING: This will impact the power consumption and Turbo behavior of the system and should only be done if absolutely needed. I would be interested in feedback if different multiplexing intervals fix issues.
 
 - If your workload is very reproducible it's possible to disable multiplexing with --no-multiplex. This will rerun the workload as many times as needed to collect the necessary data.
 

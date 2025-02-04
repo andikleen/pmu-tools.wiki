@@ -3,7 +3,7 @@ When you cannot run toplev on the target system, it is possible to do the measur
 On target system (only needed once):
 
     cat /proc/cpuinfo > toplev_cpuinfo
-    find /sys/devices > toplev_topology
+    find /sys/bus/event_source/devices/ > toplev_topology
 
 Copy cpuinfo and topology to system running toplev.
 
